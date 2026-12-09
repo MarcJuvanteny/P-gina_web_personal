@@ -8,8 +8,8 @@ export const CONTACT = {
   phoneHref: "tel:+34635164057",
   linkedin: "https://www.linkedin.com/in/marc-juvanteny/",
   github: "https://github.com/MarcJuvanteny",
-  /** Served from public/: the PDF must live at public/Marc-Juvanteny-CV.pdf. */
-  cv: "/Marc-Juvanteny-CV.pdf",
+  /** Served from public/. */
+  cv: "/MJuvanteny_CV.pdf",
 } as const;
 
 export interface WorkProject {
