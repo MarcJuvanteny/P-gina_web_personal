@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { isTouch } from "@/lib/motion";
 import { pointer, trackPointer } from "@/lib/pointer";
 import styles from "./Work.module.css";
 
@@ -20,7 +21,7 @@ const loadImage = (src: string) =>
 /**
  * Draws the black & white image, then copies colour cells from the colour version wherever the cursor has "heated" them.
  * Colour and B/W are two files (`x.jpg`, `x-bw.jpg`): no pixel reading, so it works on any host.
- * Only animates while on screen.
+ * Only animates while on screen. Touch screens have no hover, so they get the colour image, static.
  */
 export default function PaintCanvas({ src, label }: { src: string; label: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -29,6 +30,7 @@ export default function PaintCanvas({ src, label }: { src: string; label: string
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
     trackPointer();
+    const touch = isTouch();
 
     let colour: HTMLCanvasElement | null = null;
     let grey: HTMLCanvasElement | null = null;
@@ -36,6 +38,7 @@ export default function PaintCanvas({ src, label }: { src: string; label: string
     let raf = 0, visible = false, disposed = false;
 
     const size = () => {
+      raf = 0;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = canvas.clientWidth * dpr;
       canvas.height = canvas.clientHeight * dpr;
@@ -45,6 +48,11 @@ export default function PaintCanvas({ src, label }: { src: string; label: string
     };
 
     const draw = () => {
+      if (touch) {
+        raf = 0;
+        if (colour) ctx.drawImage(colour, 0, 0, canvas.width, canvas.height);
+        return;
+      }
       raf = visible ? requestAnimationFrame(draw) : 0;
       if (!colour || !grey) return;
       const r = canvas.getBoundingClientRect();
@@ -94,13 +102,19 @@ export default function PaintCanvas({ src, label }: { src: string; label: string
     });
     io.observe(canvas);
 
+    const onResize = () => {
+      cancelAnimationFrame(raf);
+      size();
+      if (visible) draw();
+    };
+
     size();
-    window.addEventListener("resize", size);
+    window.addEventListener("resize", onResize);
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
       io.disconnect();
-      window.removeEventListener("resize", size);
+      window.removeEventListener("resize", onResize);
     };
   }, [src]);
 

@@ -14,20 +14,24 @@ const WORD = "JUVE";
  * It glows in once, then the cursor paints it back; scrolling bursts the dots upwards.
  */
 export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
   const riseRef = useRef<HTMLSpanElement>(null);
   const slotRef = useRef<HTMLSpanElement>(null);
   const baseRef = useRef<HTMLElement>(null);
+  const hintRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
+    const hero = heroRef.current!;
     const canvas = canvasRef.current!;
     const wrap = wrapRef.current!;
     const line = lineRef.current!;
     const rise = riseRef.current!;
     const slot = slotRef.current!;
     const base = baseRef.current!;
+    const hint = hintRef.current!;
     const ctx = canvas.getContext("2d")!;
     trackPointer();
 
@@ -38,6 +42,7 @@ export default function Hero() {
     let fontReady = false;
     let risen = reduce; // with reduced motion there is no rise animation to wait for
     let disposed = false;
+    let hinted = false; // the name has been explored at least once: the hint never comes back
 
     let W = 0, H = 0, DPR = 1, fs = 0, t0: number | null = null;
     let D = 3, gx0 = 0, gy0 = 0, gw = 0, gh = 0;
@@ -63,6 +68,8 @@ export default function Hero() {
 
       const sr = slot.getBoundingClientRect();
       const by = base.getBoundingClientRect().top;
+      hint.style.left = sr.left - hr.left + "px";
+      hint.style.top = sr.top - hr.top - 8 + "px";
       D = W < 700 ? 2.5 : 3;
       const pad = fs * 0.4; // room for the halo, so it never meets the edge of the grid
       gx0 = sr.left - hr.left - pad;
@@ -116,7 +123,8 @@ export default function Hero() {
       if (!shape || !heat || !hash || canvas.getBoundingClientRect().bottom < 0) return;
       if (t0 === null) t0 = t;
       const intro = reduce ? 9 : (t - t0) / 1000;
-      const hp = clamp01(window.scrollY / H);
+      // progress over the whole cushioned hero: the burst starts while it is pinned and ends as it leaves
+      const hp = clamp01(window.scrollY / hero.offsetHeight);
       const burst = smoothstep(0.12, 0.85, hp);
 
       // parallax + fade of the hero copy
@@ -135,6 +143,10 @@ export default function Hero() {
       const io = smoothstep(0.1, 1.4, intro) * (1 - smoothstep(3, 4.4, intro));
       const glob = Math.max(io, touch ? 1 : 0, smoothstep(0, 0.18, hp));
       const near = lx > -sig * 3 && ly > -sig * 3 && lx < gw + sig * 3 && ly < gh + sig * 3 && intro > 3.6;
+
+      // hint: shown once the intro glow has faded, gone for good after the first pass over the name
+      if (!hinted && near && lx > 0 && ly > 0 && lx < gw && ly < gh) hinted = true;
+      hint.classList.toggle(styles.show, !touch && !hinted && intro > 4.4 && hp < 0.05);
       const tt = reduce ? 0 : t / 1000;
       const dotMax = D * 0.78;
       const sig2 = sig * sig;
@@ -195,26 +207,31 @@ export default function Hero() {
   }, []);
 
   return (
-    <header id="hero" className={styles.hero}>
-      <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
-      <div ref={wrapRef} className={`wrap ${styles.wrap}`}>
-        <h1 className={styles.title}>
-          <span ref={lineRef} className={styles.line}>
-            <span ref={riseRef} className="rise" style={delay(".15s")}>
-              I&apos;m{" "}
-              <span ref={slotRef} className={styles.slot} aria-label="Juve">
-                {WORD}
+    <header id="hero" ref={heroRef} className="hold">
+      <div className={`holdPin ${styles.stage}`}>
+        <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+        <p ref={hintRef} className={`mono ${styles.hint}`} aria-hidden="true">
+          Move your mouse over the name
+        </p>
+        <div ref={wrapRef} className={`wrap ${styles.wrap}`}>
+          <h1 className={styles.title}>
+            <span ref={lineRef} className={styles.line}>
+              <span ref={riseRef} className="rise" style={delay(".15s")}>
+                I&apos;m{" "}
+                <span ref={slotRef} className={styles.slot} aria-label="Juve">
+                  {WORD}
+                </span>
+                <i ref={baseRef} className={styles.baseline} aria-hidden="true" />
               </span>
-              <i ref={baseRef} className={styles.baseline} aria-hidden="true" />
             </span>
-          </span>
-        </h1>
-        <p className={`fade ${styles.intro}`} style={delay("1.9s")}>
-          Marc Juvanteny on paper. Juve everywhere else.
-        </p>
-        <p className={`mono fade ${styles.role}`} style={delay("2.1s")}>
-          Frontend &amp; AI Engineer
-        </p>
+          </h1>
+          <p className={`fade ${styles.intro}`} style={delay("1.9s")}>
+            Marc Juvanteny on paper. Juve everywhere else.
+          </p>
+          <p className={`mono fade ${styles.role}`} style={delay("2.1s")}>
+            Frontend &amp; AI Engineer
+          </p>
+        </div>
       </div>
     </header>
   );

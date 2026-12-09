@@ -3,12 +3,14 @@
 }
 
 /* ---------- Design. Build. Tell. (pinned) ---------- */
+/* sticky inside .story, so the About curtain slides over it */
 .dbt {
-  position: sticky;
-  top: 0;
-  min-height: 100vh;
   display: flex;
   align-items: center;
+}
+
+.cushion {
+  height: var(--hold-extra);
 }
 
 .mask {
@@ -20,11 +22,17 @@
   pointer-events: none;
 }
 
-.dbt h2 {
-  font-size: clamp(56px, 8.6vw, 132px);
-  line-height: 0.84;
-  color: var(--g);
-  margin-top: 8px;
+.dbt {
+  padding-block: 96px 56px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .lead {
@@ -44,10 +52,11 @@
 }
 
 /* ---------- About: the green curtain ---------- */
-.about {
-  position: relative;
+.aboutHold {
   z-index: 2;
-  min-height: 100vh;
+}
+
+.about {
   background: var(--g);
   color: #000;
   border-radius: 28px 28px 0 0;

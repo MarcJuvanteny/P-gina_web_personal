@@ -1,8 +1,15 @@
 .arkham {
   background: var(--w);
   color: #000;
-  padding: 120px 0 140px;
+  /* long list: scrolls normally, with extra air before Contact */
+  padding: 120px 0 calc(140px + 20svh);
   position: relative;
+}
+
+/* header footnote: the year on each row is when the project was released or aired */
+.note {
+  display: block;
+  margin-top: 4px;
 }
 
 /* ---------- name list ---------- */

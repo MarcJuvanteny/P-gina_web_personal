@@ -47,7 +47,7 @@ export default function ProjectDetail({ project: a, open, onClose }: Props) {
         />
         <div className={styles.in}>
           <p className="mono">
-            {a.tag} · {a.year}
+            {a.tag} · Released {a.year}
           </p>
           <h2 id="dt">{a.name}</h2>
           <p className={`mono ${styles.lab}`}>The project</p>

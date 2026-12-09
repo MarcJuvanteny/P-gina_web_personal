@@ -1,0 +1,75 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  margin-top: 28px;
+}
+
+.title {
+  font-size: clamp(40px, 5.5vw, 84px);
+  line-height: 0.84;
+  color: var(--g);
+}
+
+.list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid #333;
+  display: grid;
+  gap: 9px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+
+.item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.5s ease var(--delay),
+    transform 0.5s cubic-bezier(0.2, 0.75, 0.15, 1) var(--delay),
+    color 0.2s;
+}
+
+:global([data-revealed]) .item {
+  opacity: 1;
+  transform: none;
+}
+
+/* hover only recolours; the entrance delay must not apply to it */
+.item:hover {
+  color: var(--g);
+  transition-delay: 0s;
+}
+
+@media (max-width: 960px) {
+  .columns {
+    gap: 28px;
+  }
+  .list {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 640px) {
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-top: 24px;
+  }
+  .list {
+    margin-top: 10px;
+    padding-top: 10px;
+    gap: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    opacity: 1;
+    transform: none;
+    transition: color 0.2s;
+  }
+}

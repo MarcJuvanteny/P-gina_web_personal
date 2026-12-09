@@ -114,6 +114,7 @@ export default function Intro() {
     <div className={`${styles.intro} ${phase === "leaving" ? styles.gone : ""}`} aria-hidden="true" onClick={() => skipRef.current()}>
       <p ref={textRef} className={styles.text} />
       <canvas ref={canvasRef} className={styles.mask} />
+      <p className={`mono ${styles.skip}`}>Click to skip</p>
     </div>
   );
 }

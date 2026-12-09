@@ -87,6 +87,9 @@ export default function Contact() {
           <a href={CONTACT.github} target="_blank" rel="noopener">
             GitHub ↗
           </a>
+          <a href={CONTACT.cv} download>
+            Download CV ↓
+          </a>
         </p>
       </div>
       {open && <ContactModal onClose={close} />}

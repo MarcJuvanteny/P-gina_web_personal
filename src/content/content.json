@@ -1,0 +1,37 @@
+{
+  "skills": [
+    {
+      "id": "design",
+      "title": { "en": "Design.", "ca": "Design.", "es": "Design." },
+      "items": [
+        { "en": "UI / UX for web & apps", "ca": "UI / UX per a web i apps", "es": "UI / UX para web y apps" },
+        { "en": "Design systems", "ca": "Sistemes de disseny", "es": "Sistemas de diseño" },
+        { "en": "Branding & identity", "ca": "Branding i identitat", "es": "Branding e identidad" },
+        { "en": "Prototyping in Figma", "ca": "Prototipatge a Figma", "es": "Prototipado en Figma" },
+        { "en": "Illustrator · Photoshop", "ca": "Illustrator · Photoshop", "es": "Illustrator · Photoshop" }
+      ]
+    },
+    {
+      "id": "build",
+      "title": { "en": "Build.", "ca": "Build.", "es": "Build." },
+      "items": [
+        { "en": "React · Next.js · TypeScript", "ca": "React · Next.js · TypeScript", "es": "React · Next.js · TypeScript" },
+        { "en": "Supabase · FastAPI", "ca": "Supabase · FastAPI", "es": "Supabase · FastAPI" },
+        { "en": "LLM APIs: OpenAI · Anthropic", "ca": "APIs de LLM: OpenAI · Anthropic", "es": "APIs de LLM: OpenAI · Anthropic" },
+        { "en": "RAG · LangGraph · Qdrant", "ca": "RAG · LangGraph · Qdrant", "es": "RAG · LangGraph · Qdrant" },
+        { "en": "Vercel · Git", "ca": "Vercel · Git", "es": "Vercel · Git" }
+      ]
+    },
+    {
+      "id": "tell",
+      "title": { "en": "Tell.", "ca": "Tell.", "es": "Tell." },
+      "items": [
+        { "en": "Video editing & post-production", "ca": "Edició de vídeo i postproducció", "es": "Edición de vídeo y postproducción" },
+        { "en": "Audiovisual production", "ca": "Producció audiovisual", "es": "Producción audiovisual" },
+        { "en": "Podcast production", "ca": "Producció de pòdcasts", "es": "Producción de pódcasts" },
+        { "en": "Product storytelling", "ca": "Storytelling de producte", "es": "Storytelling de producto" },
+        { "en": "English · Catalan · Spanish", "ca": "Anglès · Català · Castellà", "es": "Inglés · Catalán · Castellano" }
+      ]
+    }
+  ]
+}

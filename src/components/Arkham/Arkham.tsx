@@ -56,7 +56,18 @@ export default function Arkham() {
     <>
       <section id="arkham" ref={sectionRef} className={styles.arkham} aria-labelledby="ark-t">
         <div className="wrap">
-          <SectionHead id="ark-t" lead="At" highlight="Arkham" meta="Agency · Catalonia · 2024–2025 · Real clients" tone="light" />
+          <SectionHead
+            id="ark-t"
+            lead="At"
+            highlight="Arkham"
+            tone="light"
+            meta={
+              <>
+                Agency · Catalonia · 2022–2024 · Real clients
+                <span className={styles.note}>Year = release date</span>
+              </>
+            }
+          />
           <ul className={styles.list}>
             {ARKHAM.map((a, i) => (
               <li key={a.name}>

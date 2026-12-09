@@ -8,6 +8,9 @@
   --w: #f4f4f1;
   --display: var(--font-ankish), sans-serif;
   --mono: ui-monospace, "Roboto Mono", Menlo, monospace;
+  /* Scroll cushion: how much scroll each main section takes. 100svh = no cushion. */
+  --section-hold: 130svh;
+  --hold-extra: calc(var(--section-hold) - 100svh);
 }
 
 * {
@@ -61,6 +64,27 @@ a {
   border-radius: 50%;
   background: var(--g);
   margin-right: 8px;
+}
+
+/* ---------- scroll cushion ----------
+   .hold    : outer block, one screen of content plus --hold-extra of scroll.
+   .holdPin : the content, pinned (sticky) while that extra scroll passes. No snapping, just height.
+   StickyFit gives .holdPin a negative top when its content is taller than the screen. */
+.hold {
+  position: relative;
+}
+
+/* The extra scroll must be content, not padding: a sticky child never travels into its parent's padding. */
+.hold::after {
+  content: "";
+  display: block;
+  height: var(--hold-extra);
+}
+
+.holdPin {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
 }
 
 /* ---------- entrance animations: paused until the intro adds body.ready ---------- */

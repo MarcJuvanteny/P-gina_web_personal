@@ -8,6 +8,8 @@ export const CONTACT = {
   phoneHref: "tel:+34635164057",
   linkedin: "https://www.linkedin.com/in/marc-juvanteny/",
   github: "https://github.com/MarcJuvanteny",
+  /** Served from public/: the PDF must live at public/Marc-Juvanteny-CV.pdf. */
+  cv: "/Marc-Juvanteny-CV.pdf",
 } as const;
 
 export interface WorkProject {
@@ -17,8 +19,8 @@ export interface WorkProject {
   /** Colour screenshot; a `-bw` sibling (e.g. `sejus-bw.jpg`) must exist next to it. */
   image: string;
   alt: string;
-  href: string;
-  external: boolean;
+  /** Public URL. Without one the card is not a link and shows no arrow. */
+  href?: string;
 }
 
 export const WORK: readonly WorkProject[] = [
@@ -29,7 +31,6 @@ export const WORK: readonly WorkProject[] = [
     image: "/img/sejus.jpg",
     alt: "SeJus: gradebook with AI student tracking",
     href: "https://sejusedu.com",
-    external: true,
   },
   {
     name: "TrackFlow",
@@ -37,8 +38,6 @@ export const WORK: readonly WorkProject[] = [
     sub: "RAG agent & RFP workflow · LangGraph · Qdrant",
     image: "/img/trackflow.jpg",
     alt: "TrackFlow: RAG customer support agent",
-    href: "#",
-    external: false,
   },
   {
     name: "La Carmanyola",
@@ -46,8 +45,7 @@ export const WORK: readonly WorkProject[] = [
     sub: "Brand · Web app · AI dashboard · Supabase",
     image: "/img/carmanyola.jpg",
     alt: "La Carmanyola: brand, web app and AI dashboard",
-    href: "#",
-    external: false,
+    href: "https://la-carmanyola.vercel.app/",
   },
 ];
 
@@ -116,7 +114,7 @@ export const ARKHAM: readonly ArkhamProject[] = [
     name: "Cors",
     about:
       "Cors, una crònica de Clavé is a 3Cat drama podcast that brings back Josep Anselm Clavé, the man who filled Catalonia with workers' choirs in the 19th century. Told episode by episode through the people around him, it mixes history, music and fiction.",
-    mine: "I edited and produced the series, shaping the rhythm of every episode, and designed its logo. The beautiful illustrations are by my colleague [name].",
+    mine: "I edited and produced the series, shaping the rhythm of every episode, and designed its logo. The illustrations are by Clara Linares.",
     cover: { src: "/img/cors-1.jpg", width: 669, height: 378 },
     gallery: ["cors-2", "cors-1", "cors-3", "cors-5"].map((n) => `/img/${n}.jpg`),
     tag: "3Cat · drama podcast",

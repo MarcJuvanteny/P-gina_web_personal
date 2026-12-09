@@ -1,5 +1,7 @@
 .work {
-  padding: 140px 0 120px;
+  display: flex;
+  align-items: center;
+  padding-block: 100px 60px;
 }
 
 .cards {

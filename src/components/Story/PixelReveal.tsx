@@ -4,8 +4,13 @@ import { useEffect, useRef } from "react";
 import { prefersReducedMotion, smoothstep } from "@/lib/motion";
 import styles from "./Story.module.css";
 
+/** Mask progress at which the skill lists start their staggered entrance. */
+const REVEAL_AT = 0.7;
+
 /**
- * A black mask of squares over its section that dissolves, left-biased, as the anchor element scrolls in.
+ * A black mask of squares over its section that dissolves as the anchor element scrolls in.
+ * The order is biased top-to-bottom (headings before lists) and slightly left-to-right.
+ * Sets `data-revealed` on the section once it is mostly uncovered.
  * Redraws only on scroll/resize, not every frame.
  */
 export default function PixelReveal({ anchorId }: { anchorId: string }) {
@@ -13,6 +18,7 @@ export default function PixelReveal({ anchorId }: { anchorId: string }) {
 
   useEffect(() => {
     const canvas = ref.current!;
+    const section = canvas.parentElement!;
     const anchor = document.getElementById(anchorId);
     if (!anchor) return;
     const ctx = canvas.getContext("2d")!;
@@ -26,13 +32,14 @@ export default function PixelReveal({ anchorId }: { anchorId: string }) {
       cols = Math.ceil(canvas.width / C);
       const rows = Math.ceil(canvas.height / C);
       order = new Float32Array(cols * rows);
-      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) order[j * cols + i] = Math.random() * 0.7 + (i / cols) * 0.3;
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) order[j * cols + i] = Math.random() * 0.55 + (j / rows) * 0.3 + (i / cols) * 0.15;
     };
 
     const draw = () => {
       frame = 0;
       const vh = window.innerHeight;
       const p = reduce ? 1 : smoothstep(0, 1, (window.scrollY - (anchor.offsetTop - vh * 0.85)) / (vh * 0.8));
+      section.toggleAttribute("data-revealed", p >= REVEAL_AT);
       canvas.hidden = p >= 1;
       if (p >= 1) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);

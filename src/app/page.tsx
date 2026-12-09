@@ -4,6 +4,7 @@ import Footer from "@/components/Footer/Footer";
 import Hero from "@/components/Hero/Hero";
 import Intro from "@/components/Intro/Intro";
 import Nav from "@/components/Nav/Nav";
+import StickyFit from "@/components/StickyFit/StickyFit";
 import Story from "@/components/Story/Story";
 import Work from "@/components/Work/Work";
 
@@ -20,6 +21,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <StickyFit />
     </>
   );
 }

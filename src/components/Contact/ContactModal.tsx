@@ -44,6 +44,9 @@ export default function ContactModal({ onClose }: { onClose: () => void }) {
           <a className={styles.b} href={CONTACT.github} target="_blank" rel="noopener">
             GitHub ↗
           </a>
+          <a className={styles.b} href={CONTACT.cv} download>
+            Download CV ↓
+          </a>
         </div>
         <p style={{ marginTop: 16 }}>Write to Marc. Or Juve. Both answer.</p>
         <div className={styles.btns}>
