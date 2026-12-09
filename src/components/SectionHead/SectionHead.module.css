@@ -1,0 +1,37 @@
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #333;
+  margin-bottom: 28px;
+}
+
+.head h2 {
+  font-size: clamp(56px, 9vw, 140px);
+  line-height: 0.88;
+}
+
+.dark h2 span {
+  color: var(--g);
+}
+
+.dark .meta {
+  color: #9a9a9a;
+}
+
+.light {
+  border-color: #ccc;
+}
+
+.light h2 span {
+  color: #000;
+  background: var(--g);
+  padding: 0 0.12em;
+}
+
+.light .meta {
+  color: #555;
+}

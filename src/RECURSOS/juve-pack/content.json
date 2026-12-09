@@ -1,0 +1,178 @@
+{
+  "person": {
+    "name": "Marc Juvanteny",
+    "nickname": "Juve",
+    "title": "Frontend & AI Engineer",
+    "location": "Catalonia → Remote (Europe & worldwide)",
+    "contact": {
+      "email": "Marc7253@gmail.com",
+      "phone": "+34 635 164 057",
+      "linkedin": "https://www.linkedin.com/in/marc-juvanteny/",
+      "github": "https://github.com/MarcJuvanteny",
+      "cv": null
+    }
+  },
+  "ownProjects": [
+    {
+      "name": "SeJus",
+      "tag": "EdTech · AI",
+      "line": "You teach. SeJus does the rest · Next.js · Claude AI",
+      "summary": "Gradebook, competencies, lesson planning and AI-powered individual student tracking for teachers.",
+      "stack": [
+        "Next.js",
+        "Claude AI"
+      ],
+      "url": "https://sejusedu.com",
+      "image": "assets/img/sejus.jpg",
+      "imageBW": "assets/img/sejus-bw.jpg"
+    },
+    {
+      "name": "TrackFlow",
+      "tag": "AI backoffice",
+      "line": "RAG agent & RFP workflow · LangGraph · Qdrant",
+      "summary": "AI Backoffice: RAG customer-support agent (grounded only in company docs, prompt-injection guardrails) and AI-assisted RFP workflow for a two-warehouse logistics company. 4Geeks Academy full-stack + AI project.",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "LangGraph",
+        "Qdrant",
+        "FastAPI"
+      ],
+      "url": null,
+      "image": "assets/img/trackflow.jpg",
+      "imageBW": "assets/img/trackflow-bw.jpg"
+    },
+    {
+      "name": "La Carmanyola",
+      "tag": "Brand · Web app",
+      "line": "Brand · Web app · AI dashboard · Supabase",
+      "summary": "Portfolio project in Barcelona: brand identity, web app and AI dashboard.",
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "AI"
+      ],
+      "url": null,
+      "image": "assets/img/carmanyola.jpg",
+      "imageBW": "assets/img/carmanyola-bw.jpg"
+    }
+  ],
+  "arkham": [
+    {
+      "name": "Sensecues",
+      "about": "Ticketing with a soul. Sensecues is a platform built for performing-arts companies who were tired of big ticketing giants: local, “Km0” ticketing, greener by design, and fairer for the people putting on the show. Audiences browse what's on, pick a seat and pay in a few taps; companies run every performance from one place.",
+      "mine": "I took it from blank page to live product: the commercial website, the app companies use to manage their shows and the gateway where tickets are sold. I also ran the project, keeping client, design and development moving in the same direction.",
+      "cover": "assets/img/sensecues-5.jpg",
+      "gallery": [
+        "assets/img/sensecues-1.jpg",
+        "assets/img/sensecues-3.jpg",
+        "assets/img/sensecues-2.jpg",
+        "assets/img/sensecues-4.jpg",
+        "assets/img/sensecues-5.jpg",
+        "assets/img/sensecues-6.jpg"
+      ],
+      "tag": "Web · App · PM",
+      "year": "2024",
+      "ds": "Ticketing platform website, ticket management app and sales gateway",
+      "role": "Web & app design, project management",
+      "client": "Sensecues",
+      "url": "https://sensecues.cat/",
+      "text": "I designed the commercial website, the ticket management app and the ticket sales gateway, and managed the project end to end."
+    },
+    {
+      "name": "Pescadors",
+      "about": "“We are fishers, and our heart beats with the sea.” The fishers of Cap de Creus have worked the same waters for generations, and their producer organisation fights to keep that tradition alive: sustainable fishing, a protected natural park and a community that guards its territory.",
+      "mine": "I designed the whole website, giving a centuries-old trade a voice that feels proud, clear and contemporary, from the first structure to the final screens.",
+      "cover": "assets/img/pescadors-1.jpg",
+      "gallery": [
+        "assets/img/pescadors-1.jpg",
+        "assets/img/pescadors-2.jpg",
+        "assets/img/pescadors-3.jpg"
+      ],
+      "tag": "Website",
+      "year": "2025",
+      "ds": "Pescadors del Cap de Creus · producer organisation",
+      "role": "Web design",
+      "client": "Pescadors del Cap de Creus",
+      "url": "https://pescadorsdelcapdecreus.cat/",
+      "text": "I designed the whole commercial website for the fishers' producer organisation of Cap de Creus."
+    },
+    {
+      "name": "Tres Vides",
+      "about": "A 3Cat video podcast where conversation is the show. Guests sit around the table in a neon-lit studio and talk openly, and each episode opens with a hook that has to win the audience in the first minutes.",
+      "mine": "I worked on production and post-production, and I edited the opening three minutes of every episode: the part that decides whether you keep watching.",
+      "cover": "assets/img/tresvides-2.jpg",
+      "gallery": [
+        "assets/img/tresvides-1.jpg",
+        "assets/img/tresvides-2.jpg"
+      ],
+      "tag": "3Cat · video podcast",
+      "year": "2025",
+      "ds": "Production and post-production",
+      "role": "Production · Post-production",
+      "client": "3Cat",
+      "url": "https://www.3cat.cat/3cat/tres-vides/",
+      "text": "Production and post-production for the 3Cat video podcast. I edited the opening three minutes of every episode."
+    },
+    {
+      "name": "Cors",
+      "about": "Cors, una crònica de Clavé is a 3Cat drama podcast that brings back Josep Anselm Clavé, the man who filled Catalonia with workers' choirs in the 19th century. Told episode by episode through the people around him, it mixes history, music and fiction.",
+      "mine": "I edited and produced the series, shaping the rhythm of every episode, and designed its logo. The beautiful illustrations are by my colleague [name].",
+      "cover": "assets/img/cors-1.jpg",
+      "gallery": [
+        "assets/img/cors-2.jpg",
+        "assets/img/cors-1.jpg",
+        "assets/img/cors-3.jpg",
+        "assets/img/cors-5.jpg"
+      ],
+      "tag": "3Cat · drama podcast",
+      "year": "2025",
+      "ds": "Cors, una crònica de Clavé · editing, production, logo",
+      "role": "Editing · Production · Logo",
+      "client": "3Cat",
+      "url": "https://www.3cat.cat/3cat/cors-una-cronica-de-clave/",
+      "text": "Editing and production of the drama podcast, and its logo. Illustrations by [colleague]."
+    },
+    {
+      "name": "Sala 113",
+      "about": "A podcast by the Catalan Department of Culture that opens the archives and turns old documents into stories: forgotten crimes, letters that changed history, lives hidden in a file. Two seasons of “histories arxivades” told like thrillers.",
+      "mine": "I edited both seasons, turning hours of narration, voices and sound into tight, gripping episodes.",
+      "cover": "assets/img/sala113-1.jpg",
+      "gallery": [
+        "assets/img/sala113-1.jpg",
+        "assets/img/sala113-2.jpg",
+        "assets/img/sala113-3.jpg",
+        "assets/img/sala113-4.jpg",
+        "assets/img/sala113-5.jpg",
+        "assets/img/sala113-6.jpg",
+        "assets/img/sala113-7.jpg"
+      ],
+      "tag": "Podcast",
+      "year": "2024–25",
+      "ds": "Dept. of Culture podcast · two seasons",
+      "role": "Editing",
+      "client": "Departament de Cultura",
+      "url": "https://www.3cat.cat/3cat/sala-113/",
+      "text": "Editor of both seasons of the Department of Culture podcast."
+    },
+    {
+      "name": "Gran",
+      "about": "A 3Cat series that dives into great books and the worlds behind them, from El zoo d'en Pitus to La pell freda or Incendis. Each episode has its own visual universe, as bold as the book it celebrates.",
+      "mine": "I worked in pre-production: researching each book, finding the material and preparing everything the team needed before shooting.",
+      "cover": "assets/img/gran-1.jpg",
+      "gallery": [
+        "assets/img/gran-1.jpg",
+        "assets/img/gran-2.jpg",
+        "assets/img/gran-3.jpg"
+      ],
+      "tag": "3Cat · series",
+      "year": "2025",
+      "ds": "Pre-production and archive research",
+      "role": "Pre-production",
+      "client": "3Cat",
+      "url": "https://www.3cat.cat/3cat/gran/",
+      "text": "Pre-production for the 3Cat series: finding and preparing the material."
+    }
+  ]
+}

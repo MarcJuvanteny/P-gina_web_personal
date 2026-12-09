@@ -1,0 +1,63 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wrap {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 9vh;
+  will-change: transform, opacity;
+}
+
+.title {
+  font-size: clamp(28px, 3.4vw, 52px);
+  line-height: 1;
+  color: #fff;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+  font-size: min(25vw, 42vh);
+  line-height: 0.8;
+  white-space: nowrap;
+  margin-top: 0.04em;
+}
+
+/* the word is drawn by the canvas; the DOM copy only reserves its space */
+.slot {
+  color: transparent;
+}
+
+/* zero-size marker sitting on the baseline, used to place the canvas text */
+.baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+.intro {
+  font-size: clamp(16px, 1.4vw, 19px);
+  margin-top: 4px;
+  color: #fff;
+}
+
+.role {
+  margin-top: 4px;
+  color: #8a8a8a;
+}

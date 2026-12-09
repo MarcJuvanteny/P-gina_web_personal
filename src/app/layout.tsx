@@ -1,33 +1,31 @@
-import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
-import { LangProvider } from "@/lib/i18n/LangContext";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
+/** Ankish V2: display face for headings, the hero word and canvas text. */
+const ankish = localFont({
+  src: "./fonts/Ankish.otf",
+  variable: "--font-ankish",
+  display: "block",
+  preload: true,
 });
 
 export const metadata: Metadata = {
-  title: "Marc — Frontend developer",
+  title: "Juve — Marc Juvanteny · Frontend & AI Engineer",
   description:
-    "Frontend developer working across React and Next.js, with a background in graphic design and audiovisual production.",
+    "Marc Juvanteny (Juve), Frontend & AI Engineer. Design, React, Next.js and AI products, from idea to launch.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#000000",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable} h-full`}>
-      <body className="min-h-full flex flex-col bg-bg font-sans text-fg antialiased">
-        <LangProvider>{children}</LangProvider>
-      </body>
+    <html lang="en" className={ankish.variable}>
+      <body>{children}</body>
     </html>
   );
 }
