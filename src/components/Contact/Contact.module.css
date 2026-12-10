@@ -1,13 +1,20 @@
+/* One screen, centred. The chat panel has a fixed height; only its message list scrolls. */
 .contact {
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 120px 0;
+  padding: 70px 0 24px;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .contact h2 {
-  font-size: clamp(60px, 11vw, 180px);
-  line-height: 0.88;
+  font-size: clamp(40px, 5.6vw, 84px);
+  line-height: 0.9;
 }
 
 .contact h2 em {
@@ -15,38 +22,277 @@
   color: var(--g);
 }
 
-.game {
+.sub {
+  font-size: 15px;
+  color: #9a9a9a;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- panel ---------- */
+/* ~250px is the label + heading + subtitle + footnote block, ~100px the section padding and gaps. */
+.panel {
+  width: 100%;
+  max-width: 620px;
+  height: min(580px, calc(100svh - 300px));
+  min-height: 320px;
+  margin-top: 8px;
   display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  min-height: 160px;
-  margin-top: 30px;
+  flex-direction: column;
+  border: 1px solid #222;
+  border-radius: 16px;
+  background: #050505;
+  overflow: hidden;
 }
 
-.game button {
-  font-family: var(--display);
-  border-radius: 99px;
-  cursor: pointer;
-  border: 2px solid var(--g);
-  transition: all 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+.log {
+  position: relative; /* offsetTop of messages is measured against the list */
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 14px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
 }
 
-.yes {
+.msg {
+  max-width: 85%;
+  padding: 9px 14px;
+  border-radius: 14px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  animation: pop 0.28s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.me {
+  align-self: flex-end;
+  background: #1c1c1c;
+  border-bottom-right-radius: 4px;
+}
+
+.juve {
+  align-self: flex-start;
+  background: #111;
+  border: 1px solid #222;
+  border-bottom-left-radius: 4px;
+}
+
+.reply {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cta {
   background: var(--g);
   color: #000;
+  border-bottom-left-radius: 4px;
+}
+
+.ctaTitle {
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1.1;
+  margin: 0 0 2px;
+}
+
+.typing {
+  align-self: flex-start;
+  background: #111;
+  border: 1px solid #222;
+  padding: 12px 14px;
+}
+
+.typing i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px;
+  border-radius: 50%;
+  background: var(--g);
+  animation: blink 1s infinite ease-in-out both;
+}
+
+.typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* ---------- contact card ---------- */
+.card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2px 14px 10px;
+  background: #0d0d0d;
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  animation: pop 0.28s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+/* One line per channel: label · value · actions. */
+.row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: max-content 1fr auto;
+  align-items: center;
+  gap: 2px 16px;
+  padding: 6px 0;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.id {
+  display: contents;
+}
+
+.k {
+  display: block;
+  font: 500 10px/1.4 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.v {
+  display: block;
+  font-size: 13.5px;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.acts a,
+.acts button {
+  font-family: var(--display);
+  line-height: 1.2;
+  border: 0;
+  border-radius: 99px;
+  background: var(--g);
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    font-size 0.4s cubic-bezier(0.3, 1.5, 0.5, 1),
+    padding 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* Copy: black with white text, so it reads apart from the green actions. */
+.acts .copy {
+  background: #000;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px #fff;
 }
 
 .no {
+  margin-top: 7px;
+  border: 1px solid #333;
+  border-radius: 99px;
   background: none;
+  color: #8a8a8a;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* ---------- input + chips (pinned at the bottom of the panel) ---------- */
+.bar {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 8px;
+  border-top: 1px solid #1a1a1a;
+}
+
+.bar input {
+  flex: 1;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid #222;
+  border-radius: 99px;
+  background: #0d0d0d;
+  color: #fff;
+  /* 16px stops iOS zooming the page on focus. */
+  font: 16px system-ui, Roboto, sans-serif;
+}
+
+.bar input::placeholder {
+  color: #6a6a6a;
+}
+
+.send {
+  height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--g);
+  color: #000;
+  font: 15px var(--display);
+  cursor: pointer;
+}
+
+.send[aria-disabled="true"],
+.chips button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 12px;
+}
+
+.chips button {
+  flex: none;
+  padding: 5px 12px;
+  border: 1px solid #2a2a2a;
+  border-radius: 99px;
+  background: none;
+  color: #cfcfcf;
+  font: 13px system-ui, Roboto, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.chips button:hover:not([aria-disabled="true"]) {
+  border-color: var(--g);
   color: var(--g);
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 28px;
-  color: #9a9a9a;
+.panel :is(a, button, input):focus-visible,
+.foot a:focus-visible {
+  outline: 2px solid var(--g);
+  outline-offset: 2px;
+}
+
+.foot {
+  max-width: 620px;
+  font-size: 10px;
+  color: #6a6a6a;
 }
 
 .px {
@@ -61,79 +307,87 @@
     opacity 0.7s ease-out;
 }
 
-/* ---------- modal ---------- */
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 50;
-  padding: 20px;
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
 }
 
-.box {
-  background: var(--g);
-  color: #000;
-  border-radius: 24px;
-  padding: 32px;
-  max-width: 440px;
-  width: 100%;
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
 }
 
-.box h3 {
-  font-size: 44px;
-  line-height: 1;
-  margin: 4px 0 12px;
+/* Phones: the reply has to fit the list in one screen, so every bit of chrome gets smaller.
+   Chips scroll sideways in one row (the fade on the right says there is more). */
+@media (max-width: 600px) {
+  .panel {
+    height: min(580px, calc(100svh - 300px));
+  }
+
+  .log {
+    padding: 12px 10px 6px;
+  }
+
+  .msg {
+    max-width: 94%;
+    padding: 8px 12px;
+  }
+
+  .ctaTitle {
+    font-size: 17px;
+  }
+
+  .card {
+    padding: 0 12px 8px;
+  }
+
+  .row {
+    grid-template-columns: 1fr auto;
+  }
+
+  /* the value says what it is: hide the label */
+  .k {
+    display: none;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chips button {
+    padding: 4px 10px;
+  }
 }
 
-.em {
-  display: block;
-  font-family: var(--display);
-  font-size: 26px;
-  word-break: break-all;
-  color: #000;
-  text-decoration: none;
-}
+@media (prefers-reduced-motion: reduce) {
+  .msg,
+  .card {
+    animation: none;
+  }
 
-.tel {
-  display: block;
-  margin-top: 4px;
-  font: 500 15px var(--mono);
-  letter-spacing: 0.08em;
-  color: #000;
-  text-decoration: none;
-}
+  .typing i {
+    animation: none;
+    opacity: 1;
+  }
 
-.em:hover,
-.tel:hover {
-  text-decoration: underline;
-}
-
-.btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.btns button,
-.btns .b {
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 99px;
-  border: 2px solid #000;
-  background: none;
-  font: 500 15px system-ui, sans-serif;
-  cursor: pointer;
-  color: #000;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-}
-
-.btns .on {
-  background: #000;
-  color: var(--g);
+  .acts a,
+  .acts button,
+  .no {
+    transition: none;
+  }
 }

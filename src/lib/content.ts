@@ -10,6 +10,29 @@ export const CONTACT = {
   github: "https://github.com/MarcJuvanteny",
   /** Served from public/. */
   cv: "/MJuvanteny_CV.pdf",
+  whatsapp: "34635164057",
+  linkedinLabel: "/in/marc-juvanteny",
+} as const;
+
+/** "Ask Juve" chat in the contact section. No model behind it: every question ends in the same reply. */
+export const CHAT = {
+  quick: [
+    {
+      q: "Are you open to relocation?",
+      a: "Yes. I'm based in Olot, Catalonia, and happy to relocate within Europe. English C1, Catalan, Spanish and Italian B2.",
+    },
+    { q: "When can you start?", a: "Right away. I'm available now." },
+    {
+      q: "Why should we hire you?",
+      a: "You get three profiles in one: I design, I build, and I can tell the story of what we made. And I've been shipping real work for real clients since 2022.",
+    },
+  ],
+  replyTitle: "Want to talk to Juve? Talk to Juve.",
+  replyText: "Real conversations still beat prompts.",
+  greeting: "Hi Marc! I saw your portfolio. ",
+  mailSubject: "Hi Marc, from your portfolio",
+  /** "No, I'm not interested" label after each click; one past the end hides the button. */
+  noSteps: ["No, I'm not interested", "Sure?", "Really?", "Come on…", "ok :(", "·"],
 } as const;
 
 export interface WorkProject {
