@@ -61,6 +61,7 @@ export const WORK: readonly WorkProject[] = [
     sub: "RAG agent & RFP workflow · LangGraph · Qdrant",
     image: "/img/trackflow.jpg",
     alt: "TrackFlow: RAG customer support agent",
+    href: "https://github.com/MarcJuvanteny/trackflow-ai-backoffice",
   },
   {
     name: "La Carmanyola",

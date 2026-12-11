@@ -42,5 +42,5 @@ Only interactive pieces are Client Components; everything else renders on the se
 
 ## Pending (from the brief)
 
-- TrackFlow and La Carmanyola links; Cors illustrator name (`[name]`)
+- Cors illustrator name (`[name]`)
 - CV PDF; CA / ES translations; Open Graph image (LinkedIn banner); Ankish web licence
