@@ -35,6 +35,18 @@ export const CHAT = {
   noSteps: ["No, I'm not interested", "Sure?", "Really?", "Come on…", "ok :(", "·"],
 } as const;
 
+/** A link button under a Work card. The first one is also where the card's cover and title go. */
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
+
+/** Demo account shown under the buttons: a note, and/or values with a Copy button each. */
+export interface DemoAccess {
+  note?: string;
+  credentials?: readonly { label: string; value: string }[];
+}
+
 export interface WorkProject {
   name: string;
   tag: string;
@@ -42,8 +54,9 @@ export interface WorkProject {
   /** Colour screenshot; a `-bw` sibling (e.g. `sejus-bw.jpg`) must exist next to it. */
   image: string;
   alt: string;
-  /** Public URL. Without one the card is not a link and shows no arrow. */
-  href?: string;
+  /** One line per link. Each opens in a new tab. */
+  links: readonly ProjectLink[];
+  demo?: DemoAccess;
 }
 
 export const WORK: readonly WorkProject[] = [
@@ -53,7 +66,18 @@ export const WORK: readonly WorkProject[] = [
     sub: "You teach. SeJus does the rest · Next.js · Claude AI",
     image: "/img/sejus.jpg",
     alt: "SeJus: gradebook with AI student tracking",
-    href: "https://sejusedu.com",
+    links: [
+      { label: "Live app", href: "https://sejusedu.com" },
+      { label: "Storybook", href: "https://sejusstorybook.vercel.app" },
+      { label: "UI kit (PDF)", href: "/docs/sejus-ui-kit.pdf" },
+      { label: "GitHub", href: "https://github.com/MarcJuvanteny/APP-EDUCACI-" },
+    ],
+    demo: {
+      credentials: [
+        { label: "Email", value: "demo@sejusedu.com" },
+        { label: "Password", value: "SejusDemo2026" },
+      ],
+    },
   },
   {
     name: "TrackFlow",
@@ -61,7 +85,7 @@ export const WORK: readonly WorkProject[] = [
     sub: "RAG agent & RFP workflow · LangGraph · Qdrant",
     image: "/img/trackflow.jpg",
     alt: "TrackFlow: RAG customer support agent",
-    href: "https://github.com/MarcJuvanteny/trackflow-ai-backoffice",
+    links: [{ label: "GitHub", href: "https://github.com/MarcJuvanteny/trackflow-ai-backoffice" }],
   },
   {
     name: "La Carmanyola",
@@ -69,7 +93,15 @@ export const WORK: readonly WorkProject[] = [
     sub: "Brand · Web app · AI dashboard · Supabase",
     image: "/img/carmanyola.jpg",
     alt: "La Carmanyola: brand, web app and AI dashboard",
-    href: "https://la-carmanyola.vercel.app/",
+    links: [
+      { label: "Website", href: "https://la-carmanyola.vercel.app" },
+      { label: "Backoffice demo", href: "https://la-carmanyola.vercel.app/panel" },
+      { label: "Storybook", href: "https://la-carmanyola.vercel.app/storybook" },
+      { label: "UI kit (PDF)", href: "/docs/la-carmanyola-ui-kit.pdf" },
+      { label: "Case study", href: "https://github.com/MarcJuvanteny/LA_CARMANYOLA/blob/main/docs/cas-estudi.md" },
+      { label: "GitHub", href: "https://github.com/MarcJuvanteny/LA_CARMANYOLA" },
+    ],
+    demo: { note: "Backoffice demo: the login page shows the demo account credentials." },
   },
 ];
 
