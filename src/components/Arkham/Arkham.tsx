@@ -67,12 +67,12 @@ export default function Arkham() {
         <div className="wrap">
           <SectionHead
             id="ark-t"
-            lead="At"
-            highlight="Arkham"
+            lead="Agency"
+            highlight="years"
             tone="light"
             meta={
               <>
-                Arkham Studio · 2022 – 2024
+                2022 – 2024
                 <span className={styles.note}>Agency · Catalonia · Real clients</span>
               </>
             }

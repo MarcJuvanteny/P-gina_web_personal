@@ -51,9 +51,12 @@
   vertical-align: baseline;
 }
 
+/* the real name, in the display face: clearly bigger than the facts, right under "I'm JUVE" */
 .intro {
-  font-size: clamp(16px, 1.4vw, 19px);
-  margin-top: 4px;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.8vw, 42px);
+  line-height: 0.95;
+  margin-top: 10px;
   color: #fff;
 }
 

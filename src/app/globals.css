@@ -20,7 +20,7 @@
 
 /* anchors land below the fixed nav */
 html {
-  scroll-padding-top: 72px;
+  scroll-padding-top: 68px; /* nav height: anchors land right under it */
 }
 
 html,

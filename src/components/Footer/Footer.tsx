@@ -12,7 +12,7 @@ export default function Footer() {
             {CONTACT.email}
           </a>
           <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
-          <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">
+          <a href={CONTACT.whatsapp} target="_blank" rel="noopener">
             WhatsApp ↗
           </a>
           <a href={CONTACT.linkedin} target="_blank" rel="noopener">

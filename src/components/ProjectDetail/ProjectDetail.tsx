@@ -61,6 +61,16 @@ export default function ProjectDetail({ project: p, open, onClose }: Props) {
               <p className={`mono ${styles.stack}`}>{p.stack}</p>
             </>
           )}
+          {p.proof && (
+            <>
+              <p className={`mono ${styles.lab}`}>Key facts</p>
+              <ul className={`mono ${styles.proof}`}>
+                {p.proof.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            </>
+          )}
           {main && (
             <div className={styles.actions}>
               <a className={`mono ${styles.live}`} href={main.href} target="_blank" rel="noopener">

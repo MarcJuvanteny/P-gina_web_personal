@@ -226,7 +226,7 @@ export default function Hero() {
               </span>
             </span>
           </h1>
-          <p className={`fade ${styles.intro}`} style={delay(".5s")}>
+          <p className={`fade ${styles.intro}`} style={delay(".3s")}>
             {HERO.name}
           </p>
           <p className={`mono fade ${styles.role}`} style={delay(".6s")}>

@@ -41,9 +41,9 @@ export default function Story() {
                 About me
               </p>
               <h2 id="about-t">
-                The person
+                The person{" "}
                 <br />
-                behind the
+                behind the{" "}
                 <br />
                 process.
               </h2>
@@ -53,8 +53,8 @@ export default function Story() {
                   audiovisual work that aired on Catalan TV and podcasts for 3Cat, from script to delivery.
                 </p>
                 <p>
-                  Then a year in Australia (Jan 2025 – Feb 2026), the other side of the world, all in English. Now I build: AI Engineering
-                  at 4Geeks Academy (completed Nov 2026), and products with React, Next.js, Supabase and the OpenAI and Anthropic APIs.
+                  Then a year in Australia (Jan 2025 – Feb 2026), the other side of the world, all in English. In 2026 I completed the AI Engineering
+                  programme at 4Geeks Academy, and now I build AI into the products I design.
                 </p>
                 <p>
                   <b>One person. The whole process.</b>

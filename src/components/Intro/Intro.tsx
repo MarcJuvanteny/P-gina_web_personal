@@ -43,6 +43,11 @@ export default function Intro() {
       return finish();
     }
 
+    // Mark it seen as soon as it starts: a reload mid-intro must not play it again.
+    try {
+      sessionStorage.setItem(INTRO_KEY, "1");
+    } catch {}
+
     const txt = textRef.current!;
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
@@ -69,9 +74,6 @@ export default function Intro() {
       if (done) return;
       done = true;
       cancelAnimationFrame(raf);
-      try {
-        sessionStorage.setItem(INTRO_KEY, "1");
-      } catch {}
       finish();
       setPhase("leaving");
       removeTimer = setTimeout(() => setPhase("gone"), LEAVE_MS);

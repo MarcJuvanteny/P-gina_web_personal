@@ -150,3 +150,29 @@
     transition: none;
   }
 }
+
+/* Key facts (TrackFlow's metrics) */
+.proof {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #222;
+}
+
+.proof li {
+  display: flex;
+  gap: 8px;
+}
+
+.proof li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 4px;
+  background: #000;
+}

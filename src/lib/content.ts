@@ -9,16 +9,14 @@ export const CONTACT = {
   email: "Marc7253@gmail.com",
   /** Subject every email link on the site pre-fills. */
   mailSubject: "Hello Marc — about a role",
-  location: "Olot, Spain · EU citizen · Open to relocation in Europe",
+  location: "Olot, Spain · EU citizen · Open to relocate",
   phone: "+34 635 164 057",
   phoneHref: "tel:+34635164057",
   linkedin: "https://www.linkedin.com/in/marc-juvanteny/",
   github: "https://github.com/MarcJuvanteny",
   /** Served from public/. */
   cv: "/MJuvanteny_CV.pdf",
-  whatsapp: "34635164057",
-  linkedinLabel: "/in/marc-juvanteny",
-  githubLabel: "MarcJuvanteny",
+  whatsapp: "https://wa.me/34635164057",
 } as const;
 
 /** mailto: link with the site's subject (and an optional body). */
@@ -32,38 +30,12 @@ export const HERO = {
   facts: [
     "Olot, Spain",
     "EU citizen",
-    "Open to relocation in Europe",
+    "Open to relocate",
     "English C1",
     "Italian B2",
     "Catalan & Spanish native",
     "Available now",
   ],
-} as const;
-
-/**
- * "Ask Juve" chat in the contact section. No model behind it and nothing generated:
- * these fixed texts are every answer it can give, all taken from the facts above.
- */
-export const CHAT = {
-  hello:
-    "Hi! I'm a small AI assistant that answers basic questions about Marc. For anything real, his contact details are right below.",
-  quick: [
-    {
-      q: "Are you open to relocation?",
-      a: "Yes. I'm based in Olot, Spain, I'm an EU citizen and I'm open to relocation in Europe. English C1, Italian B2, Catalan and Spanish native.",
-    },
-    { q: "When can you start?", a: "Right away. I'm available now." },
-    {
-      q: "Why should we hire you?",
-      a: "Three profiles in one: I design, I build, and I tell the story of what we made. I designed for real clients at Arkham Studio (2022 – 2024), and SeJus is a live product: an AI-assisted grading app used by 30+ teachers.",
-    },
-  ],
-  replyTitle: "Want to talk to Juve? Talk to Juve.",
-  replyText: "Real conversations still beat prompts.",
-  /** Start of the email body when writing from the chat; the visitor's question follows. */
-  mailBody: "Hi Marc! I saw your portfolio. ",
-  /** "No, I'm not interested" label after each click; one past the end hides the button. */
-  noSteps: ["No, I'm not interested", "Sure?", "Really?", "Come on…", "ok :(", "·"],
 } as const;
 
 /** A link button under a Work card. The first one is also where the card's cover and title go. */
@@ -87,6 +59,8 @@ export interface ProjectDetailData {
   about: string;
   mine: string;
   stack?: string;
+  /** Key facts, shown as a list (TrackFlow's metrics). */
+  proof?: readonly string[];
   links: readonly ProjectLink[];
   demo?: DemoAccess;
 }
@@ -118,7 +92,7 @@ export const WORK: readonly WorkProject[] = [
     sub: "AI-assisted grading app used by 30+ teachers.",
     image: "/img/sejus.jpg",
     alt: "SeJus: gradebook with AI student tracking",
-    status: { label: "Live product", live: true },
+    status: { label: "Live pilot · used by 30+ teachers", live: true },
     about:
       "AI-assisted grading app used by 30+ teachers. Teachers spend their evenings on assessment admin. SeJus gives them those evenings back. Grade by class and term, track every student's competencies, plan the week on a calendar, and print reports when the term ends. Claude drafts a personalised comment for each child from their grades, and the teacher has the final word.",
     mine: "Everything, solo: the idea, the product and interface design, the front end, a database with row-level security so each school sees only its own data, the Claude integration, and privacy built to GDPR standards from day one.",

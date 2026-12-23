@@ -16,7 +16,7 @@ export default function Nav() {
             <a href="#about">About</a>
           </li>
           <li>
-            <a href="#contact-details">Contact</a>
+            <a href="#contact">Contact</a>
           </li>
           <li className={styles.nl}>
             <span className="dot" />

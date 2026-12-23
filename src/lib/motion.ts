@@ -27,6 +27,12 @@ export const delay = (d: string) => ({ "--d": d }) as CSSProperties;
  */
 export async function loadDisplayFont(el: Element): Promise<string> {
   const family = getComputedStyle(el).fontFamily;
-  await document.fonts.load(`40px ${family}`);
+  // Wait for the first family only: loading the whole list also loads next/font's
+  // "… Fallback" face (a local() system font), and if that one is missing the promise
+  // rejects and the canvas never draws. A failed load must never block drawing either.
+  const first = family.split(",")[0].trim();
+  try {
+    await document.fonts.load(`40px ${first}`);
+  } catch {}
   return family;
 }
