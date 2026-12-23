@@ -18,6 +18,11 @@
   min-width: 0;
 }
 
+/* anchors land below the fixed nav */
+html {
+  scroll-padding-top: 72px;
+}
+
 html,
 body {
   margin: 0;
@@ -102,7 +107,9 @@ a {
 }
 
 body.ready .rise,
-body.ready .fade {
+body.ready .fade,
+html.intro-seen .rise,
+html.intro-seen .fade {
   animation-play-state: running;
 }
 

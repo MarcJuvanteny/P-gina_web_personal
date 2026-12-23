@@ -5,15 +5,10 @@
   right: 0;
   z-index: 20;
   color: #fff;
-  transition: color 0.25s;
-}
-
-.dark {
-  color: #000;
-}
-
-.dark .dot {
-  background: #000;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #1a1a1a;
 }
 
 .inner {
@@ -21,14 +16,15 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding-top: 20px;
-  padding-bottom: 20px;
+  padding-top: 16px;
+  padding-bottom: 16px;
   opacity: 0;
-  animation: navIn 0.8s ease 1.6s forwards;
+  animation: navIn 0.6s ease 0.3s forwards;
   animation-play-state: paused;
 }
 
-:global(body.ready) .inner {
+:global(body.ready) .inner,
+:global(html.intro-seen) .inner {
   animation-play-state: running;
 }
 
@@ -45,17 +41,14 @@
   text-decoration: none;
 }
 
+.inner a:focus-visible {
+  outline: 2px solid var(--g);
+  outline-offset: 4px;
+}
+
 .logo {
   font-family: var(--display);
   font-size: 26px;
-}
-
-.dot {
-  /* modifier hook for .dark */
-}
-
-.muted {
-  opacity: 0.55;
 }
 
 @keyframes navIn {

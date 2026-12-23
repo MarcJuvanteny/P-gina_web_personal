@@ -21,7 +21,7 @@ export default function Story() {
           </p>
           <p className={`mono ${styles.facts}`}>
             <span>Catalonia → Australia → Remote</span>
-            <span>AI Engineering · 4Geeks</span>
+            <span>AI Engineering · 4Geeks Academy (completed Nov 2026)</span>
           </p>
           <SkillsColumns />
         </div>
@@ -49,12 +49,12 @@ export default function Story() {
               </h2>
               <div className={styles.body}>
                 <p>
-                  I started as a designer in Catalonia: two years designing web and apps for real clients at Arkham, plus audiovisual
-                  work that aired on Catalan TV and podcasts for 3CAT, from script to delivery.
+                  I started as a designer in Catalonia: from 2022 to 2024 I designed web and apps for real clients at Arkham Studio, plus
+                  audiovisual work that aired on Catalan TV and podcasts for 3Cat, from script to delivery.
                 </p>
                 <p>
-                  Then Australia: the other side of the world, all in English. Now I build. AI Engineering at 4Geeks, and products with
-                  React, Next.js, Supabase and the OpenAI and Anthropic APIs.
+                  Then a year in Australia (Jan 2025 – Feb 2026), the other side of the world, all in English. Now I build: AI Engineering
+                  at 4Geeks Academy (completed Nov 2026), and products with React, Next.js, Supabase and the OpenAI and Anthropic APIs.
                 </p>
                 <p>
                   <b>One person. The whole process.</b>

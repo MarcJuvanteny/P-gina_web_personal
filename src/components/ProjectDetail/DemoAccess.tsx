@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { DemoAccess as Demo } from "@/lib/content";
-import styles from "./Work.module.css";
+import styles from "./DemoAccess.module.css";
 
 const COPIED_MS = 1500;
 

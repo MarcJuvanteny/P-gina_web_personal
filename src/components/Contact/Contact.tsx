@@ -1,7 +1,7 @@
 "use client";
 
 import { type CSSProperties, type FormEvent, useEffect, useRef, useState } from "react";
-import { CHAT, CONTACT } from "@/lib/content";
+import { CHAT, CONTACT, mailto } from "@/lib/content";
 import { prefersReducedMotion } from "@/lib/motion";
 import styles from "./Contact.module.css";
 
@@ -9,6 +9,8 @@ import styles from "./Contact.module.css";
 const TYPING_MS = 900;
 const GROW = 0.14;
 const SHRINK = 0.72;
+/** How long a Copy button says "Copied" before going back. */
+const COPIED_MS = 1500;
 
 type Msg =
   | { id: number; kind: "me"; text: string }
@@ -109,7 +111,10 @@ export default function Contact() {
         <p className={styles.sub}>I&apos;m an AI engineer, so of course there&apos;s a chat. Ask away.</p>
 
         <div className={styles.panel}>
-          <div ref={logRef} className={styles.log} role="log" aria-live="polite" aria-label="Chat with Juve">
+          <div ref={logRef} className={styles.log} role="log" aria-live="polite" aria-label="Chat with Juve's AI assistant">
+            <div className={`${styles.msg} ${styles.juve}`}>
+              <p>{CHAT.hello}</p>
+            </div>
             {msgs.map((m) =>
               m.kind === "me" ? (
                 <p key={m.id} className={`${styles.msg} ${styles.me}`} data-q>
@@ -141,6 +146,10 @@ export default function Contact() {
             )}
           </div>
 
+          <p className={`mono ${styles.ai}`}>
+            <span className="dot" aria-hidden="true" />
+            AI assistant
+          </p>
           <form className={styles.bar} onSubmit={submit}>
             <label htmlFor="ask" className={styles.sr}>
               Ask Juve a question
@@ -169,6 +178,44 @@ export default function Contact() {
         </div>
 
         <p className={`mono ${styles.foot}`}>Model: marc-1.0 (human) · Context window: all yours</p>
+
+        <div id="contact-details" className={styles.details} aria-labelledby="cd">
+          <h3 id="cd" className="mono">
+            Contact Marc directly
+          </h3>
+          <dl>
+            <div>
+              <dt className="mono">Email</dt>
+              <dd>
+                <a href={mailto()}>{CONTACT.email}</a>
+                <CopyButton text={CONTACT.email} label="Copy email" done="Copied" className={styles.copyEmail} />
+              </dd>
+            </div>
+            <div>
+              <dt className="mono">Phone</dt>
+              <dd>
+                <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt className="mono">LinkedIn</dt>
+              <dd>
+                <a href={CONTACT.linkedin} target="_blank" rel="noopener">
+                  {CONTACT.linkedinLabel} <span aria-hidden="true">↗</span>
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="mono">GitHub</dt>
+              <dd>
+                <a href={CONTACT.github} target="_blank" rel="noopener">
+                  {CONTACT.githubLabel} <span aria-hidden="true">↗</span>
+                </a>
+              </dd>
+            </div>
+          </dl>
+          <p className={`mono ${styles.where}`}>{CONTACT.location}</p>
+        </div>
       </div>
     </section>
   );
@@ -194,8 +241,7 @@ function ContactCard({ question }: { question: string }) {
     return () => ro.disconnect();
   }, []);
 
-  const body = CHAT.greeting + question;
-  const mail = `mailto:${CONTACT.email}?subject=${encodeURIComponent(CHAT.mailSubject)}&body=${encodeURIComponent(body)}`;
+  const mail = mailto(CHAT.mailBody + question);
 
   const grow = 1 + GROW * nos;
   const shrink = Math.pow(SHRINK, nos);
@@ -218,7 +264,7 @@ function ContactCard({ question }: { question: string }) {
           <span className={styles.v}>{CONTACT.phone}</span>
         </div>
         <div className={styles.acts}>
-          <CopyButton text={CONTACT.phone} style={big} />
+          <CopyButton text={CONTACT.phone} style={big} className={styles.copy} />
         </div>
       </div>
       <div className={styles.row}>
@@ -230,7 +276,7 @@ function ContactCard({ question }: { question: string }) {
           <a ref={firstRef} href={mail} style={big}>
             Write
           </a>
-          <CopyButton text={CONTACT.email} style={big} />
+          <CopyButton text={CONTACT.email} style={big} className={styles.copy} />
         </div>
       </div>
       <div className={styles.row}>
@@ -258,22 +304,35 @@ function ContactCard({ question }: { question: string }) {
   );
 }
 
-/** Copies a value (phone, email) to the clipboard and says so. */
-function CopyButton({ text, style }: { text: string; style: CSSProperties }) {
-  const [label, setLabel] = useState("Copy");
+interface CopyProps {
+  text: string;
+  label?: string;
+  done?: string;
+  className?: string;
+  style?: CSSProperties;
+}
+
+/** Copies a value (phone, email) to the clipboard, says so for 1.5 s, then goes back to its label. */
+function CopyButton({ text, label = "Copy", done = "Copied ✓", className, style }: CopyProps) {
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+  const timer = useRef(0);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
-      setLabel("Copied ✓");
+      setState("copied");
     } catch {
-      setLabel("Select & copy");
+      setState("failed");
     }
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setState("idle"), COPIED_MS);
   };
 
   return (
-    <button type="button" onClick={copy} className={styles.copy} style={style} aria-live="polite">
-      {label}
+    <button type="button" onClick={copy} className={className} style={style} aria-live="polite">
+      {state === "copied" ? done : state === "failed" ? "Select & copy" : label}
     </button>
   );
 }

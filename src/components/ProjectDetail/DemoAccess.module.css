@@ -1,0 +1,63 @@
+/* Demo account line. Colours come from variables so it works on the dark Work card and in the light popup. */
+.demo {
+  display: grid;
+  gap: 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--demo-muted, #9a9a9a);
+}
+
+.creds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+
+.creds > span:first-child {
+  flex-basis: 100%;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.cred {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.cred b {
+  font-weight: 500;
+  color: var(--demo-strong, #fff);
+}
+
+.copy {
+  padding: 2px 8px;
+  border: 1px solid var(--demo-line, #3a3a3a);
+  border-radius: 99px;
+  background: none;
+  color: var(--demo-btn, #cfcfcf);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.copy:hover {
+  border-color: var(--demo-hover, var(--g));
+  color: var(--demo-hover, var(--g));
+}
+
+.copy:focus-visible {
+  outline: 2px solid var(--demo-hover, var(--g));
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy {
+    transition: none;
+  }
+}

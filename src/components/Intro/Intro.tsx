@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GREEN, prefersReducedMotion, smoothstep } from "@/lib/motion";
+import { GREEN, INTRO_KEY, prefersReducedMotion, smoothstep } from "@/lib/motion";
 import styles from "./Intro.module.css";
 
 interface Step {
@@ -14,16 +14,17 @@ interface Step {
   outDur: number;
 }
 
-const STEPS: Step[] = [
-  { text: "Good to see you!", color: "#fff", at: 0.35, inDur: 0.7, hold: 1.0, outDur: 0.8 },
-  { text: "Come in.", color: GREEN, at: 3.0, inDur: 0.6, hold: 0.9, outDur: 0.7 },
-];
+/** One quick greeting: the whole intro, overlay fade included, stays under 0.6 s. */
+const STEPS: Step[] = [{ text: "Good to see you!", color: GREEN, at: 0, inDur: 0.18, hold: 0.14, outDur: 0.16 }];
 const LAST = STEPS[STEPS.length - 1];
-const END = LAST.at + LAST.inDur + LAST.hold + LAST.outDur + 0.15;
+const END = LAST.at + LAST.inDur + LAST.hold + LAST.outDur;
+/** Overlay fade-out after the last frame (matches `.intro` transition in the CSS). */
+const LEAVE_MS = 100;
 
 /**
- * Black screen; each greeting is solid text uncovered and covered again by a mask of black squares.
+ * Black screen; the greeting is solid text uncovered and covered again by a mask of black squares.
  * When it ends it adds `body.ready`, which starts every entrance animation on the page.
+ * Plays once per browser session and never with reduced motion: then it renders nothing.
  */
 export default function Intro() {
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -37,8 +38,10 @@ export default function Intro() {
       document.documentElement.style.overflow = "";
     };
 
-    // Reduced motion: the overlay is hidden by CSS; just release the page.
-    if (prefersReducedMotion()) return finish();
+    // Already seen this session, or reduced motion: the overlay is hidden by CSS; just release the page.
+    if (prefersReducedMotion() || document.documentElement.classList.contains("intro-seen")) {
+      return finish();
+    }
 
     const txt = textRef.current!;
     const canvas = canvasRef.current!;
@@ -56,7 +59,8 @@ export default function Intro() {
     canvas.width = W;
     canvas.height = H;
 
-    let t0: number | null = null;
+    // The timeline starts at page load (performance.now() counts from navigation), not at hydration,
+    // so a slow script never makes the intro longer; the CSS hides the overlay at 0.6 s regardless.
     let raf = 0;
     let done = false;
     let removeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -65,14 +69,16 @@ export default function Intro() {
       if (done) return;
       done = true;
       cancelAnimationFrame(raf);
+      try {
+        sessionStorage.setItem(INTRO_KEY, "1");
+      } catch {}
       finish();
       setPhase("leaving");
-      removeTimer = setTimeout(() => setPhase("gone"), 500);
+      removeTimer = setTimeout(() => setPhase("gone"), LEAVE_MS);
     };
 
     const frame = (now: number) => {
-      if (t0 === null) t0 = now;
-      const t = (now - t0) / 1000;
+      const t = now / 1000;
       let step: Step | null = null;
       for (const s of STEPS) if (t >= s.at - 0.05) step = s;
 

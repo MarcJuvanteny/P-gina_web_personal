@@ -3,7 +3,7 @@
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 70px 0 24px;
+  padding: 70px 0 72px;
 }
 
 .inner {
@@ -219,8 +219,7 @@
 .bar {
   display: flex;
   gap: 8px;
-  padding: 10px 12px 8px;
-  border-top: 1px solid #1a1a1a;
+  padding: 6px 12px 8px;
 }
 
 .bar input {
@@ -236,7 +235,7 @@
 }
 
 .bar input::placeholder {
-  color: #6a6a6a;
+  color: #8f8f8f;
 }
 
 .send {
@@ -292,7 +291,115 @@
 .foot {
   max-width: 620px;
   font-size: 10px;
-  color: #6a6a6a;
+  color: #9a9a9a;
+}
+
+/* "AI assistant" label, just above the input */
+.ai {
+  display: flex;
+  align-items: center;
+  padding: 8px 14px 0;
+  border-top: 1px solid #1a1a1a;
+  font-size: 10px;
+  color: #9a9a9a;
+}
+
+.ai :global(.dot) {
+  width: 6px;
+  height: 6px;
+}
+
+/* ---------- real contact details, under the chat ---------- */
+.details {
+  max-width: 620px;
+  margin-top: 28px;
+  padding: 20px 22px;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+}
+
+.details h3 {
+  color: var(--g);
+  margin-bottom: 10px;
+}
+
+.details dl {
+  display: grid;
+  margin: 0;
+}
+
+.details dl > div {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.details dt {
+  font-size: 10.5px;
+  color: #9a9a9a;
+}
+
+.details dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.details dd a {
+  color: #fff;
+  text-decoration-color: #555;
+  text-underline-offset: 3px;
+}
+
+.details dd a:hover {
+  color: var(--g);
+}
+
+.details a:focus-visible,
+.copyEmail:focus-visible {
+  outline: 2px solid var(--g);
+  outline-offset: 3px;
+}
+
+.copyEmail {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1.5px solid var(--g);
+  border-radius: 99px;
+  background: none;
+  color: var(--g);
+  font: 500 11px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.copyEmail:hover {
+  background: var(--g);
+  color: #000;
+}
+
+.where {
+  margin-top: 14px;
+  font-size: 11px;
+  color: #cfcfcf;
+}
+
+@media (max-width: 600px) {
+  .details {
+    padding: 16px;
+  }
+
+  .details dl > div {
+    grid-template-columns: 1fr;
+  }
 }
 
 .px {

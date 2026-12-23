@@ -2,11 +2,20 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ARKHAM } from "@/lib/content";
+import { ARKHAM, type ArkhamProject, type ProjectDetailData } from "@/lib/content";
 import { pointer, trackPointer } from "@/lib/pointer";
 import SectionHead from "../SectionHead/SectionHead";
-import ProjectDetail from "./ProjectDetail";
+import ProjectDetail from "../ProjectDetail/ProjectDetail";
 import styles from "./Arkham.module.css";
+
+const toDetail = (a: ArkhamProject): ProjectDetailData => ({
+  name: a.name,
+  meta: `${a.tag} · Released ${a.year}`,
+  cover: a.cover,
+  about: a.about,
+  mine: a.mine,
+  links: [{ label: "Visit the project", href: a.url }],
+});
 
 /** Arkham: big names, the cover follows the cursor on hover, full detail on click. */
 export default function Arkham() {
@@ -63,8 +72,8 @@ export default function Arkham() {
             tone="light"
             meta={
               <>
-                Agency · Catalonia · 2022–2024 · Real clients
-                <span className={styles.note}>Year = release date</span>
+                Arkham Studio · 2022 – 2024
+                <span className={styles.note}>Agency · Catalonia · Real clients</span>
               </>
             }
           />
@@ -79,7 +88,9 @@ export default function Arkham() {
                   onPointerLeave={() => setHovered(null)}
                   onClick={(e) => openDetail(i, e.currentTarget)}
                 >
-                  <span className="mono">{a.year}</span>
+                  <span className="mono">
+                    <span className={styles.rel}>Released</span> {a.year}
+                  </span>
                   <span className={styles.nm}>
                     <b>{a.name}</b>
                     <span className={`mono ${styles.box}`}>{a.tag}</span>
@@ -111,7 +122,7 @@ export default function Arkham() {
         ))}
       </div>
 
-      <ProjectDetail project={ARKHAM[selected]} open={open} onClose={closeDetail} />
+      <ProjectDetail project={toDetail(ARKHAM[selected])} open={open} onClose={closeDetail} />
     </>
   );
 }

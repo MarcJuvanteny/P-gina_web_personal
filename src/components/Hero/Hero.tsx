@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { GREEN, clamp01, delay, isTouch, loadDisplayFont, prefersReducedMotion, smoothstep } from "@/lib/motion";
+import { CONTACT, HERO, mailto } from "@/lib/content";
 import { pointer, trackPointer } from "@/lib/pointer";
 import styles from "./Hero.module.css";
 
@@ -225,12 +226,28 @@ export default function Hero() {
               </span>
             </span>
           </h1>
-          <p className={`fade ${styles.intro}`} style={delay("1.9s")}>
-            Marc Juvanteny on paper. Juve everywhere else.
+          <p className={`fade ${styles.intro}`} style={delay(".5s")}>
+            {HERO.name}
           </p>
-          <p className={`mono fade ${styles.role}`} style={delay("2.1s")}>
-            Frontend &amp; AI Engineer
+          <p className={`mono fade ${styles.role}`} style={delay(".6s")}>
+            {HERO.role}
           </p>
+          <p className={`mono fade ${styles.facts}`} style={delay(".7s")}>
+            {HERO.facts.map((f) => (
+              <span key={f}>{f}</span>
+            ))}
+          </p>
+          <div className={`fade ${styles.actions}`} style={delay(".8s")}>
+            <a className={`mono ${styles.btn} ${styles.primary}`} href={mailto()}>
+              Email
+            </a>
+            <a className={`mono ${styles.btn}`} href={CONTACT.cv} target="_blank" rel="noopener">
+              CV <span aria-hidden="true">↗</span>
+            </a>
+            <a className={`mono ${styles.btn}`} href="#work">
+              See work
+            </a>
+          </div>
         </div>
       </div>
     </header>

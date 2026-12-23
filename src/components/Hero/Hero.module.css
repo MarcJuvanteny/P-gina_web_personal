@@ -64,6 +64,90 @@
   color: #fff;
 }
 
+/* one line of facts, wrapping between items, never inside one */
+.wrap .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin-top: 12px;
+  max-width: 880px;
+  font-size: 11.5px;
+  color: #cfcfcf;
+}
+
+.facts span {
+  white-space: nowrap;
+}
+
+.facts span + span::before {
+  content: "·";
+  margin: 0 10px;
+  color: var(--g);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid #fff;
+  border-radius: 99px;
+  color: #fff;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: #fff;
+  color: #000;
+}
+
+.primary {
+  background: var(--g);
+  border-color: var(--g);
+  color: #000;
+}
+
+.primary:hover,
+.primary:focus-visible {
+  background: #fff;
+  border-color: #fff;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--g);
+  outline-offset: 3px;
+}
+
+/* short laptop screens: keep the word smaller so the facts and buttons fit the first screen */
+@media (max-height: 800px) {
+  .line {
+    font-size: min(25vw, 36vh);
+  }
+
+  .wrap {
+    padding-bottom: 6vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
+
 /* desktop-only nudge, placed above the word by JS once JUVE has faded back to black */
 .hint {
   position: absolute;

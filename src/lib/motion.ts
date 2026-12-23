@@ -2,6 +2,9 @@ import type { CSSProperties } from "react";
 
 export const GREEN = "#C6F432";
 
+/** sessionStorage key set when the intro has played; read by the inline script in layout.tsx before first paint. */
+export const INTRO_KEY = "juve-intro-seen";
+
 export const clamp01 = (x: number) => Math.min(Math.max(x, 0), 1);
 
 /** Hermite smoothstep between edges a and b. */

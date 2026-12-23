@@ -2,8 +2,14 @@
  * All site copy and project data lives here, typed, so components stay purely presentational.
  */
 
+/** Public URL of the deployed site (sitemap, robots, metadata). */
+export const SITE_URL = "https://marcjuvanteny.vercel.app";
+
 export const CONTACT = {
   email: "Marc7253@gmail.com",
+  /** Subject every email link on the site pre-fills. */
+  mailSubject: "Hello Marc — about a role",
+  location: "Olot, Spain · EU citizen · Open to relocation in Europe",
   phone: "+34 635 164 057",
   phoneHref: "tel:+34635164057",
   linkedin: "https://www.linkedin.com/in/marc-juvanteny/",
@@ -12,25 +18,50 @@ export const CONTACT = {
   cv: "/MJuvanteny_CV.pdf",
   whatsapp: "34635164057",
   linkedinLabel: "/in/marc-juvanteny",
+  githubLabel: "MarcJuvanteny",
 } as const;
 
-/** "Ask Juve" chat in the contact section. No model behind it: every question ends in the same reply. */
+/** mailto: link with the site's subject (and an optional body). */
+export const mailto = (body?: string) =>
+  `mailto:${CONTACT.email}?subject=${encodeURIComponent(CONTACT.mailSubject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
+
+/** First screen: what a recruiter needs before scrolling. */
+export const HERO = {
+  name: "Marc Juvanteny",
+  role: "Frontend & AI Engineer",
+  facts: [
+    "Olot, Spain",
+    "EU citizen",
+    "Open to relocation in Europe",
+    "English C1",
+    "Italian B2",
+    "Catalan & Spanish native",
+    "Available now",
+  ],
+} as const;
+
+/**
+ * "Ask Juve" chat in the contact section. No model behind it and nothing generated:
+ * these fixed texts are every answer it can give, all taken from the facts above.
+ */
 export const CHAT = {
+  hello:
+    "Hi! I'm a small AI assistant that answers basic questions about Marc. For anything real, his contact details are right below.",
   quick: [
     {
       q: "Are you open to relocation?",
-      a: "Yes. I'm based in Olot, Catalonia, and happy to relocate within Europe. English C1, Catalan, Spanish and Italian B2.",
+      a: "Yes. I'm based in Olot, Spain, I'm an EU citizen and I'm open to relocation in Europe. English C1, Italian B2, Catalan and Spanish native.",
     },
     { q: "When can you start?", a: "Right away. I'm available now." },
     {
       q: "Why should we hire you?",
-      a: "You get three profiles in one: I design, I build, and I can tell the story of what we made. And I've been shipping real work for real clients since 2022.",
+      a: "Three profiles in one: I design, I build, and I tell the story of what we made. I designed for real clients at Arkham Studio (2022 – 2024), and SeJus is a live product: an AI-assisted grading app used by 30+ teachers.",
     },
   ],
   replyTitle: "Want to talk to Juve? Talk to Juve.",
   replyText: "Real conversations still beat prompts.",
-  greeting: "Hi Marc! I saw your portfolio. ",
-  mailSubject: "Hi Marc, from your portfolio",
+  /** Start of the email body when writing from the chat; the visitor's question follows. */
+  mailBody: "Hi Marc! I saw your portfolio. ",
   /** "No, I'm not interested" label after each click; one past the end hides the button. */
   noSteps: ["No, I'm not interested", "Sure?", "Really?", "Come on…", "ok :(", "·"],
 } as const;
@@ -47,14 +78,35 @@ export interface DemoAccess {
   credentials?: readonly { label: string; value: string }[];
 }
 
+/** Everything the project popup shows. Work and Arkham projects are both turned into this. */
+export interface ProjectDetailData {
+  name: string;
+  /** Mono line above the name, e.g. "EdTech · AI". */
+  meta: string;
+  cover: { src: string; width: number; height: number };
+  about: string;
+  mine: string;
+  stack?: string;
+  links: readonly ProjectLink[];
+  demo?: DemoAccess;
+}
+
 export interface WorkProject {
   name: string;
   tag: string;
   sub: string;
-  /** Colour screenshot; a `-bw` sibling (e.g. `sejus-bw.jpg`) must exist next to it. */
+  /** Colour screenshot (1200×627); a `-bw` sibling (e.g. `sejus-bw.jpg`) must exist next to it. */
   image: string;
   alt: string;
-  /** One line per link. Each opens in a new tab. */
+  /** Pill at the top of the card saying what kind of project it is. `live` gets the green pill. */
+  status: { label: string; live?: boolean };
+  /** Key facts shown on the card itself, as proof. */
+  proof?: readonly string[];
+  /** Popup: what the project is, what I did, and the stack. */
+  about: string;
+  mine: string;
+  stack: string;
+  /** One line per link, the main one first (it is drawn filled). Each opens in a new tab. */
   links: readonly ProjectLink[];
   demo?: DemoAccess;
 }
@@ -63,9 +115,14 @@ export const WORK: readonly WorkProject[] = [
   {
     name: "SeJus",
     tag: "EdTech · AI",
-    sub: "You teach. SeJus does the rest · Next.js · Claude AI",
+    sub: "AI-assisted grading app used by 30+ teachers.",
     image: "/img/sejus.jpg",
     alt: "SeJus: gradebook with AI student tracking",
+    status: { label: "Live product", live: true },
+    about:
+      "AI-assisted grading app used by 30+ teachers. Teachers spend their evenings on assessment admin. SeJus gives them those evenings back. Grade by class and term, track every student's competencies, plan the week on a calendar, and print reports when the term ends. Claude drafts a personalised comment for each child from their grades, and the teacher has the final word.",
+    mine: "Everything, solo: the idea, the product and interface design, the front end, a database with row-level security so each school sees only its own data, the Claude integration, and privacy built to GDPR standards from day one.",
+    stack: "Next.js · React · Supabase · Claude API · Zod · Vitest · Vercel",
     links: [
       { label: "Live app", href: "https://sejusedu.com" },
       { label: "Storybook", href: "https://sejusstorybook.vercel.app" },
@@ -85,6 +142,18 @@ export const WORK: readonly WorkProject[] = [
     sub: "RAG agent & RFP workflow · LangGraph · Qdrant",
     image: "/img/trackflow.jpg",
     alt: "TrackFlow: RAG customer support agent",
+    status: { label: "AI capstone · fictional company" },
+    proof: [
+      "RAG agent answering only from company documents",
+      "Retrieval threshold calibrated on a 40-query test set",
+      "Prompt-injection guardrails",
+      "Read-only MCP tool allowlist",
+      "Tested FastAPI services",
+    ],
+    about:
+      "An AI back office for a fictional last-mile logistics company with warehouses in Los Angeles and Zaragoza. A support agent answers only from company documents and refuses prompt-injection attempts. Incoming RFPs are split by department, drafted by AI and approved by each department head. My capstone for AI Engineering at 4Geeks Academy (completed Nov 2026).",
+    mine: "I built it end to end: the LangGraph support agent and its guardrails, the multi-agent RFP workflow with human approval, an MCP server with per-tool OAuth scopes so the agent can read but never write, the FastAPI services and the Next.js back office.",
+    stack: "Next.js · TypeScript · LangGraph · Qdrant · MCP · FastAPI · Redis · Postgres",
     links: [{ label: "GitHub", href: "https://github.com/MarcJuvanteny/trackflow-ai-backoffice" }],
   },
   {
@@ -93,15 +162,20 @@ export const WORK: readonly WorkProject[] = [
     sub: "Brand · Web app · AI dashboard · Supabase",
     image: "/img/carmanyola.jpg",
     alt: "La Carmanyola: brand, web app and AI dashboard",
+    status: { label: "Concept project · simulated data" },
+    about:
+      "Every city eats the same lunch: pizza, burgers, poke bowls. La Carmanyola brings back the food from here. Slow-cooked Catalan classics, to take away, in the lunchbox Barcelona's factory workers carried a century ago. Order online, pick up in ten minutes, and earn a free dessert with a loyalty card that lives in your phone's wallet. Behind the counter, Gemini spots the regulars who stopped coming and drafts the message to bring them back, and the owner has the final word. The restaurant is fictional. Every decision was made as if it opened tomorrow.",
+    mine: "Everything, solo: the concept and the name, the brand identity and its manual, the launch campaign and the packaging, the product and interface design, the front end in Next.js with a component library documented in Storybook, and an owner dashboard where AI turns sales data into campaigns.",
+    stack: "Next.js · TypeScript · Supabase · Stripe · Wallet passes · Gemini · Storybook",
     links: [
+      { label: "Demo", href: "https://la-carmanyola.vercel.app/panel" },
       { label: "Website", href: "https://la-carmanyola.vercel.app" },
-      { label: "Backoffice demo", href: "https://la-carmanyola.vercel.app/panel" },
       { label: "Storybook", href: "https://la-carmanyola.vercel.app/storybook" },
-      { label: "UI kit (PDF)", href: "/docs/la-carmanyola-ui-kit.pdf" },
+      { label: "UI kit", href: "/docs/la-carmanyola-ui-kit.pdf" },
       { label: "Case study", href: "https://github.com/MarcJuvanteny/LA_CARMANYOLA/blob/main/docs/cas-estudi.md" },
       { label: "GitHub", href: "https://github.com/MarcJuvanteny/LA_CARMANYOLA" },
     ],
-    demo: { note: "Backoffice demo: the login page shows the demo account credentials." },
+    demo: { note: "Demo: the login page shows the demo account credentials." },
   },
 ];
 
