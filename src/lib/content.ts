@@ -128,7 +128,13 @@ export const WORK: readonly WorkProject[] = [
       "An AI back office for a fictional last-mile logistics company with warehouses in Los Angeles and Zaragoza. A support agent answers only from company documents and refuses prompt-injection attempts. Incoming RFPs are split by department, drafted by AI and approved by each department head. My capstone for AI Engineering at 4Geeks Academy (completed Nov 2026).",
     mine: "I built it end to end: the LangGraph support agent and its guardrails, the multi-agent RFP workflow with human approval, an MCP server with per-tool OAuth scopes so the agent can read but never write, the FastAPI services and the Next.js back office.",
     stack: "Next.js · TypeScript · LangGraph · Qdrant · MCP · FastAPI · Redis · Postgres",
-    links: [{ label: "GitHub", href: "https://github.com/MarcJuvanteny/trackflow-ai-backoffice" }],
+    links: [
+      { label: "Live demo", href: "https://trackflow-ai-backoffice.vercel.app" },
+      { label: "Storybook", href: "https://trackflow-ai-backoffice.vercel.app/storybook" },
+      { label: "UI kit (PDF)", href: "https://trackflow-ai-backoffice.vercel.app/trackflow-ui-kit.pdf" },
+      { label: "GitHub", href: "https://github.com/MarcJuvanteny/trackflow-ai-backoffice" },
+    ],
+    demo: { note: "Live demo: fictional data and scripted AI answers. On the login page, choose “Continue as guest”." },
   },
   {
     name: "La Carmanyola",
