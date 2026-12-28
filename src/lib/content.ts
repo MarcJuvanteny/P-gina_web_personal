@@ -114,7 +114,7 @@ export const WORK: readonly WorkProject[] = [
     name: "TrackFlow",
     tag: "AI backoffice",
     sub: "RAG agent & RFP workflow · LangGraph · Qdrant",
-    image: "/img/trackflow.jpg",
+    image: "/img/trackflow-cover.jpg",
     alt: "TrackFlow: RAG customer support agent",
     status: { label: "AI capstone · fictional company" },
     proof: [

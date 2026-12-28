@@ -51,6 +51,28 @@ export default function ProjectDetail({ project: p, open, onClose }: Props) {
         <div className={styles.in}>
           <p className="mono">{p.meta}</p>
           <h2 id={titleId}>{p.name}</h2>
+          {/* the prototype first: every link (and demo access) right under the title, then the explanation */}
+          {(main || p.demo) && (
+            <div className={styles.top}>
+              {main && (
+                <div className={styles.actions}>
+                  <a className={`mono ${styles.live}`} href={main.href} target="_blank" rel="noopener">
+                    {main.label} <span aria-hidden="true">↗</span>
+                  </a>
+                  {more.map((l) => (
+                    <a key={l.href} className={`mono ${styles.more}`} href={l.href} target="_blank" rel="noopener">
+                      {l.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+              {p.demo && (
+                <div className={styles.demo}>
+                  <DemoAccess demo={p.demo} />
+                </div>
+              )}
+            </div>
+          )}
           <p className={`mono ${styles.lab}`}>The project</p>
           <p className={styles.text}>{p.about}</p>
           <p className={`mono ${styles.lab}`}>My part</p>
@@ -70,23 +92,6 @@ export default function ProjectDetail({ project: p, open, onClose }: Props) {
                 ))}
               </ul>
             </>
-          )}
-          {main && (
-            <div className={styles.actions}>
-              <a className={`mono ${styles.live}`} href={main.href} target="_blank" rel="noopener">
-                {main.label} <span aria-hidden="true">↗</span>
-              </a>
-              {more.map((l) => (
-                <a key={l.href} className={`mono ${styles.more}`} href={l.href} target="_blank" rel="noopener">
-                  {l.label} <span aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </div>
-          )}
-          {p.demo && (
-            <div className={styles.demo}>
-              <DemoAccess demo={p.demo} />
-            </div>
           )}
         </div>
       </div>

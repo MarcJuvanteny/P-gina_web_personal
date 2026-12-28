@@ -90,7 +90,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-top: 22px;
+}
+
+/* links + demo access, between the title and the description: the prototype comes first */
+.top {
+  margin-top: 14px;
+  padding-bottom: 18px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #d4d4d0;
 }
 
 .live,
@@ -134,7 +141,7 @@
 
 /* Demo access inside the light card (DemoAccess reads these variables). */
 .demo {
-  margin-top: 18px;
+  margin-top: 12px;
   --demo-muted: #555;
   --demo-strong: #000;
   --demo-line: #bbb;
