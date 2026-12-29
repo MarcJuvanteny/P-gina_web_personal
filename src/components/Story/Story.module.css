@@ -43,14 +43,6 @@
   color: #fff;
 }
 
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-  margin-top: 10px;
-  color: #8a8a8a;
-}
-
 /* ---------- About: the green curtain ---------- */
 .aboutHold {
   z-index: 2;

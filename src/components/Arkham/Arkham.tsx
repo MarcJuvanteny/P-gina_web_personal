@@ -10,12 +10,14 @@ import styles from "./Arkham.module.css";
 
 const toDetail = (a: ArkhamProject): ProjectDetailData => ({
   name: a.name,
-  meta: `${a.tag} · Released ${a.year}`,
+  meta: `${a.tag} · ${a.dateLabel ?? "Released"} ${a.year}`,
   cover: a.cover,
   about: a.about,
   mine: a.mine,
   links: [{ label: "Visit the project", href: a.url }],
 });
+
+const COVERS = ARKHAM.map((a) => a.cover);
 
 /** Arkham: big names, the cover follows the cursor on hover, full detail on click. */
 export default function Arkham() {
@@ -72,8 +74,9 @@ export default function Arkham() {
             tone="light"
             meta={
               <>
-                2022 – 2024
-                <span className={styles.note}>Agency · Catalonia · Real clients</span>
+                Arkham Studio · 2022 – 2024
+                <span className={styles.note}>Clients incl. 3Cat, Government of Catalonia, Barcelona City Council</span>
+                <span className={styles.note}>Years show when each project came out</span>
               </>
             }
           />
@@ -89,7 +92,7 @@ export default function Arkham() {
                   onClick={(e) => openDetail(i, e.currentTarget)}
                 >
                   <span className="mono">
-                    <span className={styles.rel}>Released</span> {a.year}
+                    <span className={styles.rel}>{a.dateLabel ?? "Released"}</span> {a.year}
                   </span>
                   <span className={styles.nm}>
                     <b>{a.name}</b>
@@ -122,7 +125,7 @@ export default function Arkham() {
         ))}
       </div>
 
-      <ProjectDetail project={toDetail(ARKHAM[selected])} open={open} onClose={closeDetail} />
+      <ProjectDetail project={toDetail(ARKHAM[selected])} open={open} onClose={closeDetail} preload={COVERS} />
     </>
   );
 }

@@ -17,7 +17,7 @@
       "items": [
         { "en": "React · Next.js · TypeScript", "ca": "React · Next.js · TypeScript", "es": "React · Next.js · TypeScript" },
         { "en": "Supabase · FastAPI", "ca": "Supabase · FastAPI", "es": "Supabase · FastAPI" },
-        { "en": "LLM APIs: OpenAI · Anthropic", "ca": "APIs de LLM: OpenAI · Anthropic", "es": "APIs de LLM: OpenAI · Anthropic" },
+        { "en": "LLM APIs: OpenAI · Anthropic · Gemini", "ca": "APIs de LLM: OpenAI · Anthropic · Gemini", "es": "APIs de LLM: OpenAI · Anthropic · Gemini" },
         { "en": "RAG · LangGraph · Qdrant", "ca": "RAG · LangGraph · Qdrant", "es": "RAG · LangGraph · Qdrant" },
         { "en": "Vercel · Git", "ca": "Vercel · Git", "es": "Vercel · Git" }
       ]

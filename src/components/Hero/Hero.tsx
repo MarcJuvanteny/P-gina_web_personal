@@ -9,10 +9,13 @@ import styles from "./Hero.module.css";
 /** 4×4 ordered-dither thresholds. */
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 const WORD = "JUVE";
+/** Opacity of the resting name, before the cursor paints it. */
+const GHOST = 0.18;
 
 /**
  * Hero: "JUVE" lives in the background as a dithered, soft-edged field of green dots.
- * It glows in once, then the cursor paints it back; scrolling bursts the dots upwards.
+ * It glows in once, then rests at GHOST opacity (always readable) and the cursor paints it back to full.
+ * Touch screens: it glows in and stays filled. Reduced motion: filled from the start. Scrolling bursts the dots upwards.
  */
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -141,13 +144,18 @@ export default function Hero() {
       const ly = (pointer.y - r0.top - gy0) / D;
       const sig = Math.max(14, fs * 0.14) / D;
       // intro: the name glows in once, then fades back into the black
-      const io = smoothstep(0.1, 1.4, intro) * (1 - smoothstep(3, 4.4, intro));
-      const glob = Math.max(io, touch ? 1 : 0, smoothstep(0, 0.18, hp));
+      const glowIn = smoothstep(0.1, 1.4, intro);
+      const io = glowIn * (1 - smoothstep(3, 4.4, intro));
+      // touch has no cursor to paint with: the name glows in and stays filled; reduced motion shows it filled from the start
+      const glob = Math.max(io, reduce ? 1 : touch ? glowIn : 0, smoothstep(0, 0.18, hp));
+      // the name never disappears: once the glow fades, a faint copy of the whole word stays for the cursor to fill in
+      const ghost = GHOST * smoothstep(2.6, 4.2, intro);
+      const fade = burst > 0.6 ? 1 - smoothstep(0.6, 1, burst) : 1;
       const near = lx > -sig * 3 && ly > -sig * 3 && lx < gw + sig * 3 && ly < gh + sig * 3 && intro > 3.6;
 
       // hint: shown once the intro glow has faded, gone for good after the first pass over the name
       if (!hinted && near && lx > 0 && ly > 0 && lx < gw && ly < gh) hinted = true;
-      hint.classList.toggle(styles.show, !touch && !hinted && intro > 4.4 && hp < 0.05);
+      hint.classList.toggle(styles.show, !touch && !reduce && !hinted && intro > 4.4 && hp < 0.05);
       const tt = reduce ? 0 : t / 1000;
       const dotMax = D * 0.78;
       const sig2 = sig * sig;
@@ -164,15 +172,20 @@ export default function Hero() {
               if (g > heat[k]) heat[k] = Math.min(1, heat[k] * 0.2 + g * 1.05); // paint stays painted
             }
           }
-          const v = sh * Math.max(heat[k], glob);
-          if (v < 0.04) continue;
+          let v = sh * Math.max(heat[k], glob);
           // ordered dither + a slow shimmer, so the halo fizzes
           const thr = BAYER[(j & 3) * 4 + (i & 3)] * 0.85 + 0.08 + 0.07 * Math.sin(tt * 1.7 + hash[k] * 40);
-          if (v < thr) continue;
+          let alpha = fade;
+          if (v < thr) {
+            // not painted yet: draw the dot from the full shape, faint
+            if (ghost < 0.01 || sh < thr) continue;
+            v = sh;
+            alpha = fade * ghost;
+          }
           const z = dotMax * (1 - 0.5 * burst) * (0.45 + 0.55 * Math.min(1, v * 1.1)); // dots shrink towards the edge
           const ox = (hash[k] - 0.5) * W * 0.5 * burst * burst;
           const oy = -(0.2 + hash[k] * 0.9) * H * 0.7 * burst * burst;
-          if (burst > 0.6) ctx.globalAlpha = 1 - smoothstep(0.6, 1, burst);
+          ctx.globalAlpha = alpha;
           ctx.fillRect(gx0 + i * D + (D - z) / 2 + ox, gy0 + j * D + (D - z) / 2 + oy, z, z);
         }
       ctx.globalAlpha = 1;

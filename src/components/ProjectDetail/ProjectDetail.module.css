@@ -183,3 +183,40 @@
   margin-top: 4px;
   background: #000;
 }
+
+/* cover + optional caption ("Fictional demo data") */
+.coverWrap {
+  position: relative;
+}
+
+.caption {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+/* what kind of project it is, as on the card */
+.status {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border: 1px solid #000;
+  border-radius: 99px;
+  font-size: 10.5px;
+}
+
+.statusLive {
+  background: var(--g);
+  border-color: var(--g);
+}
+
+.lang {
+  margin-top: 10px;
+  font-size: 10.5px;
+  color: #555;
+}

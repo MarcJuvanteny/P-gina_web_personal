@@ -1,0 +1,405 @@
+/* "The path": desktop row with a self-drawing line · tablet swipe row · phone vertical timeline. */
+.path {
+  padding: 110px 0 96px;
+}
+
+.label {
+  color: var(--g);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+  margin: 16px 0 72px;
+}
+
+.head h2 {
+  font-size: clamp(40px, 6vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.intro {
+  max-width: 340px;
+  color: #9a9a9a;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ---------- desktop: the row ---------- */
+.rowWrap {
+  position: relative;
+}
+
+.row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 20px);
+  align-items: start;
+}
+
+/* the thin line on top; its green fill draws in from the left */
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -22px;
+  height: 1px;
+  background: #2a2a28;
+}
+
+.track i {
+  position: absolute;
+  inset: 0;
+  background: var(--g);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.6, 0.05, 0.2, 1);
+}
+
+.stage {
+  --off: 0px;
+  position: relative;
+  outline: none;
+  cursor: default;
+  transition:
+    opacity 0.5s ease calc(var(--i) * 0.08s),
+    transform 0.5s ease calc(var(--i) * 0.08s);
+}
+
+/* every second card sits lower */
+.stage:nth-child(even) {
+  --off: clamp(40px, 6vw, 96px);
+  margin-top: var(--off);
+}
+
+/* one small green square per stage, on the line */
+.stage::before {
+  content: "";
+  position: absolute;
+  top: calc(-26px - var(--off));
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--g);
+  transition: transform 0.3s ease calc(0.2s + var(--i) * 0.08s);
+}
+
+.stage:focus-visible {
+  outline: 1px solid var(--g);
+  outline-offset: 6px;
+}
+
+/* entrance: JS arms it only when the section starts below the fold */
+.armed .track i {
+  transform: scaleX(0);
+}
+
+.armed .stage {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.armed .stage::before {
+  transform: scale(0);
+}
+
+.armed.shown .track i,
+.armed.shown .stage,
+.armed.shown .stage::before {
+  opacity: 1;
+  transform: none;
+}
+
+.pic {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #111;
+}
+
+.bw,
+.colour {
+  object-fit: cover;
+}
+
+.colour {
+  display: none; /* touch screens only (below); stays unloaded on desktop */
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.year {
+  position: absolute;
+  left: 10px;
+  bottom: 6px;
+  font-family: var(--display);
+  font-size: clamp(28px, 3.1vw, 48px);
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.txt {
+  position: relative;
+}
+
+.range {
+  margin: 14px 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--g);
+}
+
+.title {
+  font: 500 15px/1.3 system-ui, Roboto, sans-serif;
+  color: var(--w);
+}
+
+.now .title {
+  color: var(--g);
+}
+
+/* place + description: revealed on hover, keyboard focus or tap */
+.more {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.stage:hover .more,
+.stage:focus-visible .more,
+.open .more {
+  opacity: 1;
+  transform: none;
+}
+
+.place {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  color: #9a9a9a;
+}
+
+.desc {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #c9c9c4;
+}
+
+.plus {
+  display: none;
+}
+
+/* hints: one per layout / input */
+.hint {
+  display: none;
+  margin-top: 44px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #8a8a8a;
+}
+
+.hintHover {
+  display: block;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .bw,
+  .reveal {
+    display: none;
+  }
+
+  .colour {
+    display: block;
+  }
+
+  .hintHover {
+    display: none;
+  }
+
+  .hintTap {
+    display: block;
+  }
+}
+
+/* ---------- tablet: one swipe row ---------- */
+@media (max-width: 1100px) {
+  .row {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 5vw;
+    margin: 0 -5vw;
+    padding: 0 5vw 16px;
+    scrollbar-width: none;
+  }
+
+  .row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stage,
+  .stage:nth-child(even) {
+    flex: 0 0 clamp(200px, 30vw, 260px);
+    scroll-snap-align: start;
+    margin-top: 0;
+  }
+
+  .track,
+  .stage::before {
+    display: none;
+  }
+
+  .hint,
+  .hintHover,
+  .hintTap {
+    display: none;
+  }
+
+  .hintSwipe {
+    display: block;
+    margin-top: 18px;
+  }
+
+  .head {
+    margin-bottom: 48px;
+  }
+}
+
+/* ---------- phone: vertical timeline ---------- */
+@media (max-width: 640px) {
+  .path {
+    padding: 80px 0 72px;
+  }
+
+  .head {
+    margin-bottom: 40px;
+  }
+
+  .intro {
+    font-size: 14px;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 34px;
+    overflow: visible;
+    margin: 0;
+    padding: 0 0 0 26px;
+  }
+
+  .track {
+    display: block;
+    left: 4px;
+    right: auto;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    height: auto;
+  }
+
+  .track i {
+    transform-origin: top;
+  }
+
+  .armed .track i {
+    transform: scaleY(0);
+  }
+
+  .stage,
+  .stage:nth-child(even) {
+    flex: none;
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+    gap: 18px;
+    align-items: end;
+    cursor: pointer;
+  }
+
+  .stage::before {
+    display: block;
+    top: 0;
+    left: -26px;
+  }
+
+  .year {
+    left: 8px;
+    bottom: 4px;
+    font-size: 30px;
+  }
+
+  .range {
+    margin-top: 0;
+  }
+
+  .title {
+    font-size: 16px;
+    padding-right: 24px;
+  }
+
+  .more,
+  .stage:hover .more,
+  .stage:focus-visible .more {
+    opacity: 1;
+    transform: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .open .more {
+    max-height: 160px;
+  }
+
+  .plus {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: -2px;
+    font: 300 20px/1 var(--mono);
+    color: var(--g);
+    transition: transform 0.25s ease;
+  }
+
+  .open .plus {
+    transform: rotate(45deg);
+  }
+
+  .hintSwipe {
+    display: none;
+  }
+
+  .hintTap {
+    display: block;
+    margin-top: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .stage::before,
+  .track i,
+  .more,
+  .plus {
+    transition: none !important;
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { ProjectDetailData } from "@/lib/content";
 import { useDialog } from "@/lib/useDialog";
 import DemoAccess from "./DemoAccess";
@@ -11,14 +11,29 @@ interface Props {
   project: ProjectDetailData;
   open: boolean;
   onClose: () => void;
+  /** Every cover the popup may show: fetched once the page has settled, so a popup never opens half blank. */
+  preload?: readonly ProjectDetailData["cover"][];
 }
 
+/** Wait this long after mounting before warming the covers, so they never compete with the first screen. */
+const PRELOAD_AFTER_MS = 2500;
+
 /** Modal card with the project cover, what it is, my part, the stack and its links. Used by Work and Arkham. */
-export default function ProjectDetail({ project: p, open, onClose }: Props) {
+export default function ProjectDetail({ project: p, open, onClose, preload }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  const [warm, setWarm] = useState(false);
   const [main, ...more] = p.links;
+  // pages in another language, named once under the buttons ("In Catalan: Live app.")
+  const foreign = p.links.filter((l) => l.lang);
+  const langs = [...new Set(foreign.map((l) => l.lang))];
+
+  useEffect(() => {
+    if (!preload?.length) return;
+    const t = setTimeout(() => setWarm(true), PRELOAD_AFTER_MS);
+    return () => clearTimeout(t);
+  }, [preload]);
 
   useDialog(cardRef, open, onClose);
   useEffect(() => {
@@ -39,16 +54,28 @@ export default function ProjectDetail({ project: p, open, onClose }: Props) {
         <button ref={closeRef} type="button" className={styles.x} aria-label="Close" onClick={onClose}>
           ✕
         </button>
-        <Image
-          key={p.cover.src}
-          className={styles.cover}
-          src={p.cover.src}
-          width={p.cover.width}
-          height={p.cover.height}
-          sizes="620px"
-          alt={p.name}
-        />
+        <div className={styles.coverWrap}>
+          <Image
+            key={p.cover.src}
+            className={styles.cover}
+            src={p.cover.src}
+            width={p.cover.width}
+            height={p.cover.height}
+            sizes="620px"
+            alt={p.name}
+          />
+          {p.caption && <span className={`mono ${styles.caption}`}>{p.caption}</span>}
+        </div>
+        {/* same image URLs as the visible cover (same sizes), so the browser cache serves them instantly */}
+        {warm && (
+          <div hidden>
+            {preload!.map((c) => (
+              <Image key={c.src} src={c.src} width={c.width} height={c.height} sizes="620px" alt="" loading="eager" />
+            ))}
+          </div>
+        )}
         <div className={styles.in}>
+          {p.status && <p className={`mono ${styles.status} ${p.status.live ? styles.statusLive : ""}`}>{p.status.label}</p>}
           <p className="mono">{p.meta}</p>
           <h2 id={titleId}>{p.name}</h2>
           {/* the prototype first: every link (and demo access) right under the title, then the explanation */}
@@ -65,6 +92,11 @@ export default function ProjectDetail({ project: p, open, onClose }: Props) {
                     </a>
                   ))}
                 </div>
+              )}
+              {langs.length > 0 && (
+                <p className={`mono ${styles.lang}`}>
+                  In {langs.join(" & ")}: {foreign.map((l) => l.label).join(", ")}.
+                </p>
               )}
               {p.demo && (
                 <div className={styles.demo}>

@@ -165,7 +165,7 @@
   opacity: 1;
 }
 
-@media (hover: none) {
+@media (hover: none), (pointer: coarse) {
   .hint {
     display: none;
   }

@@ -133,3 +133,18 @@ html.intro-seen .fade {
     opacity: 1;
   }
 }
+
+/* Text for one kind of device only: mouse users vs phones and tablets (same query as TOUCH_QUERY in lib/motion.ts). */
+.touchOnly {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .mouseOnly {
+    display: none;
+  }
+
+  .touchOnly {
+    display: initial;
+  }
+}

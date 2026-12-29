@@ -19,10 +19,6 @@ export default function Story() {
           <p className={styles.lead}>
             I design the interface, build it with React and Next.js, wire AI into it, and tell the story of what I made.
           </p>
-          <p className={`mono ${styles.facts}`}>
-            <span>Catalonia → Australia → Remote</span>
-            <span>AI Engineering · 4Geeks Academy (completed Nov 2026)</span>
-          </p>
           <SkillsColumns />
         </div>
       </section>
@@ -48,13 +44,14 @@ export default function Story() {
                 process.
               </h2>
               <div className={styles.body}>
+                <p>I can&apos;t stay in one lane. Design, code, video, podcasts: if a project needs it, I&apos;ll figure it out.</p>
                 <p>
-                  I started as a designer in Catalonia: from 2022 to 2024 I designed web and apps for real clients at Arkham Studio, plus
-                  audiovisual work that aired on Catalan TV and podcasts for 3Cat, from script to delivery.
+                  I started as a designer at Arkham Studio (2022–2024), designing web and apps for real clients and producing work that aired on
+                  Catalan TV and podcasts for 3Cat.
                 </p>
                 <p>
-                  Then a year in Australia (Jan 2025 – Feb 2026), the other side of the world, all in English. In 2026 I completed the AI Engineering
-                  programme at 4Geeks Academy, and now I build AI into the products I design.
+                  Then I spent a year in Australia, all in English. Back home, I completed the AI Engineering programme at 4Geeks Academy. What I
+                  don&apos;t know yet, I learn. Now I build AI into the products I design.
                 </p>
                 <p>
                   <b>One person. The whole process.</b>

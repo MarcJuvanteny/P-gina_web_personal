@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SITE_URL } from "@/lib/content";
-import { INTRO_KEY } from "@/lib/motion";
+import { INTRO_KEY, INTRO_TTL_MS } from "@/lib/motion";
 import "./globals.css";
 
 /** Runs before first paint: if the intro already played this session, hide it before it can flash. */
-const introScript = `try{if(sessionStorage.getItem(${JSON.stringify(INTRO_KEY)}))document.documentElement.classList.add("intro-seen")}catch(e){}`;
+const introScript = `try{var t=+localStorage.getItem(${JSON.stringify(INTRO_KEY)});if(t&&Date.now()-t<${INTRO_TTL_MS})document.documentElement.classList.add("intro-seen")}catch(e){}`;
 
 /** Ankish V2: display face for headings, the hero word and canvas text. */
 const ankish = localFont({

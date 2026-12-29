@@ -97,6 +97,19 @@
   z-index: 2;
 }
 
+/* "Fictional demo data" over the cover */
+.caption {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  padding: 3px 7px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+}
+
 .row {
   display: flex;
   justify-content: space-between;

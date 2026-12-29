@@ -42,6 +42,8 @@ export const HERO = {
 export interface ProjectLink {
   label: string;
   href: string;
+  /** Language of the page, when it is not English (shown as "In Catalan"). */
+  lang?: string;
 }
 
 /** Demo account shown under the buttons: a note, and/or values with a Copy button each. */
@@ -56,6 +58,10 @@ export interface ProjectDetailData {
   /** Mono line above the name, e.g. "EdTech · AI". */
   meta: string;
   cover: { src: string; width: number; height: number };
+  /** Small label over the cover, e.g. "Fictional demo data". */
+  caption?: string;
+  /** Same pill as on the card (what kind of project it is), repeated inside the popup. */
+  status?: { label: string; live?: boolean };
   about: string;
   mine: string;
   stack?: string;
@@ -72,6 +78,8 @@ export interface WorkProject {
   /** Colour screenshot (1200×627); a `-bw` sibling (e.g. `sejus-bw.jpg`) must exist next to it. */
   image: string;
   alt: string;
+  /** Small label over the cover, e.g. "Fictional demo data". */
+  caption?: string;
   /** Pill at the top of the card saying what kind of project it is. `live` gets the green pill. */
   status: { label: string; live?: boolean };
   /** Key facts shown on the card itself, as proof. */
@@ -89,26 +97,22 @@ export const WORK: readonly WorkProject[] = [
   {
     name: "SeJus",
     tag: "EdTech · AI",
-    sub: "AI-assisted grading app used by 30+ teachers.",
+    sub: "Gradebook, competencies & AI comments · Next.js · Claude",
     image: "/img/sejus.jpg",
-    alt: "SeJus: gradebook with AI student tracking",
+    alt: "SeJus: gradebook with AI student tracking (fictional demo data)",
+    caption: "Fictional demo data",
     status: { label: "Live pilot · used by 30+ teachers", live: true },
     about:
       "AI-assisted grading app used by 30+ teachers. Teachers spend their evenings on assessment admin. SeJus gives them those evenings back. Grade by class and term, track every student's competencies, plan the week on a calendar, and print reports when the term ends. Claude drafts a personalised comment for each child from their grades, and the teacher has the final word.",
-    mine: "Everything, solo: the idea, the product and interface design, the front end, a database with row-level security so each school sees only its own data, the Claude integration, and privacy built to GDPR standards from day one.",
+    mine: "Built with my brother, a teacher for over 15 years, who brought the classroom side: what teachers actually need. I designed and built the product: the interface, the front end, a database with row-level security so each school sees only its own data, and the Claude integration, with privacy designed with GDPR in mind from day one.",
     stack: "Next.js · React · Supabase · Claude API · Zod · Vitest · Vercel",
     links: [
-      { label: "Live app", href: "https://sejusedu.com" },
+      { label: "Live app", href: "https://sejusedu.com", lang: "Catalan" },
       { label: "Storybook", href: "https://sejusstorybook.vercel.app" },
       { label: "UI kit (PDF)", href: "/docs/sejus-ui-kit.pdf" },
       { label: "GitHub", href: "https://github.com/MarcJuvanteny/APP-EDUCACI-" },
     ],
-    demo: {
-      credentials: [
-        { label: "Email", value: "demo@sejusedu.com" },
-        { label: "Password", value: "SejusDemo2026" },
-      ],
-    },
+    // Demo login (demo@sejusedu.com) removed on 2026-12-29 while the demo account is checked; Marc will say when to restore it.
   },
   {
     name: "TrackFlow",
@@ -148,8 +152,8 @@ export const WORK: readonly WorkProject[] = [
     mine: "Everything, solo: the concept and the name, the brand identity and its manual, the launch campaign and the packaging, the product and interface design, the front end in Next.js with a component library documented in Storybook, and an owner dashboard where AI turns sales data into campaigns.",
     stack: "Next.js · TypeScript · Supabase · Stripe · Wallet passes · Gemini · Storybook",
     links: [
-      { label: "Demo", href: "https://la-carmanyola.vercel.app/panel" },
-      { label: "Website", href: "https://la-carmanyola.vercel.app" },
+      { label: "Demo", href: "https://la-carmanyola.vercel.app/panel", lang: "Catalan" },
+      { label: "Website", href: "https://la-carmanyola.vercel.app", lang: "Catalan" },
       { label: "Storybook", href: "https://la-carmanyola.vercel.app/storybook" },
       { label: "UI kit", href: "/docs/la-carmanyola-ui-kit.pdf" },
       { label: "Case study", href: "https://github.com/MarcJuvanteny/LA_CARMANYOLA/blob/main/docs/cas-estudi.md" },
@@ -170,6 +174,8 @@ export interface ArkhamProject {
   gallery: string[];
   tag: string;
   year: string;
+  /** Word before the year: "Released" (shows, podcasts) by default, "Launched" for websites. */
+  dateLabel?: string;
   /** Short description shown in the list row. */
   ds: string;
   role: string;
@@ -187,7 +193,8 @@ export const ARKHAM: readonly ArkhamProject[] = [
     gallery: ["sensecues-1", "sensecues-3", "sensecues-2", "sensecues-4", "sensecues-5", "sensecues-6"].map((n) => `/img/${n}.jpg`),
     tag: "Web · App · PM",
     year: "2024",
-    ds: "Ticketing platform website, ticket management app and sales gateway",
+    ds: "Ticketing platform website, ticket management app and payment gateway",
+    dateLabel: "Launched",
     role: "Web & app design, project management",
     client: "Sensecues",
     url: "https://sensecues.cat/",
@@ -202,6 +209,7 @@ export const ARKHAM: readonly ArkhamProject[] = [
     tag: "Website",
     year: "2025",
     ds: "Pescadors del Cap de Creus · producer organisation",
+    dateLabel: "Launched",
     role: "Web design",
     client: "Pescadors del Cap de Creus",
     url: "https://pescadorsdelcapdecreus.cat/",
@@ -243,7 +251,7 @@ export const ARKHAM: readonly ArkhamProject[] = [
     gallery: [1, 2, 3, 4, 5, 6, 7].map((n) => `/img/sala113-${n}.jpg`),
     tag: "Podcast",
     year: "2024–25",
-    ds: "Dept. of Culture podcast · two seasons",
+    ds: "Podcast for the Department of Culture · two seasons",
     role: "Editing",
     client: "Departament de Cultura",
     url: "https://www.3cat.cat/3cat/sala-113/",
@@ -261,5 +269,78 @@ export const ARKHAM: readonly ArkhamProject[] = [
     role: "Pre-production",
     client: "3Cat",
     url: "https://www.3cat.cat/3cat/gran/",
+  },
+];
+
+/** "The path": one stage per stop, oldest first. `image` is the colour file; the B/W twin is `<name>-bw.jpg`. */
+export interface PathStage {
+  /** The big label over the photo. */
+  big: string;
+  years: string;
+  title: string;
+  place: string;
+  desc: string;
+  /** No image: the green pixel card with `</>` stands in. */
+  image?: string;
+  /** The last stage: title in green. */
+  now?: boolean;
+}
+
+export const PATH: readonly PathStage[] = [
+  {
+    big: "2016",
+    years: "2016 – 2018",
+    title: "Higher Vocational Diploma in Graphic Design",
+    place: "Escola d'Art d'Olot",
+    desc: "Where I learned the craft: type, print and the hand.",
+    image: "/img/path/path-olot.jpg",
+  },
+  {
+    big: "2018",
+    years: "2018 – 2023",
+    title: "BA in Graphic Design",
+    place: "Escola Superior d'Art de Catalunya",
+    desc: "Design with intent, from concept to system.",
+    image: "/img/path/path-esdap.jpg",
+  },
+  {
+    big: "2021",
+    years: "2021",
+    title: "Erasmus",
+    place: "Udine, Italy",
+    desc: "Studying design in Italian. That's where my B2 comes from.",
+    image: "/img/path/path-udine.jpg",
+  },
+  {
+    big: "2022",
+    years: "2022 – 2024",
+    title: "Digital Product Designer",
+    place: "Arkham Studio",
+    desc: "Web and apps for real clients, plus TV and podcasts for 3Cat.",
+    image: "/img/path/path-arkham.jpg",
+  },
+  {
+    big: "2025",
+    years: "2025 – 2026",
+    title: "A year in Australia",
+    place: "Working in English",
+    desc: "Living and working in English, far from home.",
+    image: "/img/path/path-australia.jpg",
+  },
+  {
+    big: "2026",
+    years: "2026",
+    title: "AI Engineering",
+    place: "4Geeks Academy",
+    desc: "From designing products to building AI into them.",
+  },
+  {
+    big: "Now",
+    years: "Now",
+    title: "Frontend & AI Engineer",
+    place: "Open to work",
+    desc: "Design. Build. Tell.",
+    image: "/img/path/path-now.jpg",
+    now: true,
   },
 ];

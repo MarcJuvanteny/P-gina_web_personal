@@ -12,6 +12,8 @@ const toDetail = (p: WorkProject): ProjectDetailData => ({
   name: p.name,
   meta: p.tag,
   cover: { src: p.image, width: 1200, height: 627 },
+  caption: p.caption,
+  status: p.status,
   about: p.about,
   mine: p.mine,
   stack: p.stack,
@@ -19,6 +21,8 @@ const toDetail = (p: WorkProject): ProjectDetailData => ({
   links: p.links,
   demo: p.demo,
 });
+
+const COVERS = WORK.map((p) => toDetail(p).cover);
 
 /**
  * Selected work: three compact cards, black & white until the cursor paints them.
@@ -83,7 +87,11 @@ export default function Work() {
       <section id="work" className="hold" aria-labelledby="work-t">
         <div className={`holdPin ${styles.work}`}>
           <div className="wrap">
-            <SectionHead id="work-t" lead="Selected" highlight="work" meta="Built by me · hover to colour" compact />
+            <SectionHead id="work-t" lead="Selected" highlight="work" meta={
+                <>
+                  Built by me<span className="mouseOnly"> · hover to colour</span>
+                </>
+              } compact />
             <div ref={cardsRef} className={styles.cards} onScroll={onScroll}>
               {WORK.map((p, i) => {
                 const main = p.links[0];
@@ -94,6 +102,7 @@ export default function Work() {
                       <div className={styles.media}>
                         <span className={`mono ${styles.tag}`}>{p.tag}</span>
                         <PaintCanvas src={p.image} label={p.alt} />
+                        {p.caption && <span className={`mono ${styles.caption}`}>{p.caption}</span>}
                       </div>
                       <div className={styles.row}>
                         <h3>
@@ -118,8 +127,9 @@ export default function Work() {
                           {main.label} <span aria-hidden="true">↗</span>
                         </a>
                       )}
-                      <span className={`mono ${styles.more}`} aria-hidden="true">
-                        + details &amp; links
+                      <span className={`mono ${styles.more}`}>
+                        {main?.lang ? `In ${main.lang} · ` : ""}
+                        <span aria-hidden="true">+ details &amp; links</span>
                       </span>
                     </div>
                   </article>
@@ -143,7 +153,7 @@ export default function Work() {
         </div>
       </section>
       {/* outside the sticky section, so the fixed popup is not trapped in its stacking context */}
-      <ProjectDetail project={toDetail(WORK[selected])} open={open} onClose={closeDetail} />
+      <ProjectDetail project={toDetail(WORK[selected])} open={open} onClose={closeDetail} preload={COVERS} />
     </>
   );
 }

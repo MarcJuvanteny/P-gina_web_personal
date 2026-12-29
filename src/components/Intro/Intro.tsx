@@ -24,7 +24,7 @@ const LEAVE_MS = 100;
 /**
  * Black screen; the greeting is solid text uncovered and covered again by a mask of black squares.
  * When it ends it adds `body.ready`, which starts every entrance animation on the page.
- * Plays once per browser session and never with reduced motion: then it renders nothing.
+ * Plays at most once a day (shared by every tab) and never with reduced motion: then it renders nothing.
  */
 export default function Intro() {
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -45,7 +45,7 @@ export default function Intro() {
 
     // Mark it seen as soon as it starts: a reload mid-intro must not play it again.
     try {
-      sessionStorage.setItem(INTRO_KEY, "1");
+      localStorage.setItem(INTRO_KEY, String(Date.now()));
     } catch {}
 
     const txt = textRef.current!;
