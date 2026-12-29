@@ -59,7 +59,7 @@
   inset: 0;
   background: var(--g);
   transform-origin: left;
-  transition: transform 0.9s cubic-bezier(0.6, 0.05, 0.2, 1);
+  transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .stage {
@@ -68,8 +68,8 @@
   outline: none;
   cursor: default;
   transition:
-    opacity 0.5s ease calc(var(--i) * 0.08s),
-    transform 0.5s ease calc(var(--i) * 0.08s);
+    opacity 1s ease calc(var(--base, 0s) + var(--i) * var(--step, 0s)),
+    transform 1.3s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--base, 0s) + var(--i) * var(--step, 0s));
 }
 
 /* every second card sits lower */
@@ -87,7 +87,7 @@
   width: 9px;
   height: 9px;
   background: var(--g);
-  transition: transform 0.3s ease calc(0.2s + var(--i) * 0.08s);
+  transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--base, 0s) + 0.2s + var(--i) * var(--step, 0s));
 }
 
 .stage:focus-visible {
@@ -95,25 +95,37 @@
   outline-offset: 6px;
 }
 
-/* entrance: JS arms it only when the section starts below the fold */
-.armed .track i {
+/* entrance (InView): heading lines rise, the line draws, the cards follow one by one;
+   each photo wipes up in hard steps and its big year slides in last */
+.path[data-armed]:not([data-shown]) .track i {
   transform: scaleX(0);
 }
 
-.armed .stage {
+.path[data-armed]:not([data-shown]) .stage {
   opacity: 0;
   transform: translateY(18px);
 }
 
-.armed .stage::before {
+.path[data-armed]:not([data-shown]) .stage::before {
   transform: scale(0);
 }
 
-.armed.shown .track i,
-.armed.shown .stage,
-.armed.shown .stage::before {
-  opacity: 1;
-  transform: none;
+.path[data-armed]:not([data-shown]) .pic {
+  clip-path: inset(100% 0 0 0);
+}
+
+.path[data-armed]:not([data-shown]) .year {
+  opacity: 0;
+  translate: 0 60%;
+}
+
+.track i {
+  transition-delay: 0.55s;
+}
+
+.stage {
+  --base: 0.7s;
+  --step: 0.15s;
 }
 
 .pic {
@@ -121,6 +133,8 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   background: #111;
+  clip-path: inset(0);
+  transition: clip-path 1.4s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--base, 0s) + 0.15s + var(--i) * var(--step, 0s));
 }
 
 .bw,
@@ -150,6 +164,64 @@
   color: #fff;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
   pointer-events: none;
+  transition:
+    opacity 0.9s ease calc(var(--base, 0s) + 0.75s + var(--i) * var(--step, 0s)),
+    translate 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--base, 0s) + 0.75s + var(--i) * var(--step, 0s));
+}
+
+/* "Now": no photo, a black card outlined in green that links to #contact */
+.nowCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px;
+  background: #000;
+  border: 1px solid var(--g);
+  color: var(--g);
+  text-decoration: none;
+  transition:
+    clip-path 1.4s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--base, 0s) + 0.15s + var(--i) * var(--step, 0s)),
+    transform 0.3s ease;
+}
+
+.nowCard:hover,
+.nowCard:focus-visible {
+  transform: translateY(-4px);
+}
+
+.nowCard:focus-visible {
+  outline: 1px solid var(--g);
+  outline-offset: 4px;
+}
+
+.nowBig {
+  position: static;
+  color: var(--g);
+  text-shadow: none;
+}
+
+.nowTag {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+}
+
+/* NOW and the tag line sit together near the bottom, "Let's talk" closes the card */
+.nowCta {
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.nowCard:hover .arrow,
+.nowCard:focus-visible .arrow {
+  transform: translateX(4px);
 }
 
 .txt {
@@ -216,10 +288,6 @@
   color: #8a8a8a;
 }
 
-.hintHover {
-  display: block;
-}
-
 @media (hover: none), (pointer: coarse) {
   .bw,
   .reveal {
@@ -228,10 +296,6 @@
 
   .colour {
     display: block;
-  }
-
-  .hintHover {
-    display: none;
   }
 
   .hintTap {
@@ -269,7 +333,6 @@
   }
 
   .hint,
-  .hintHover,
   .hintTap {
     display: none;
   }
@@ -321,7 +384,7 @@
     transform-origin: top;
   }
 
-  .armed .track i {
+  .path[data-armed]:not([data-shown]) .track i {
     transform: scaleY(0);
   }
 
@@ -398,8 +461,12 @@
   .stage,
   .stage::before,
   .track i,
+  .pic,
+  .year,
   .more,
-  .plus {
+  .plus,
+  .nowCard,
+  .arrow {
     transition: none !important;
   }
 }

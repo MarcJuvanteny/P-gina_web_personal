@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type MouseEvent } from "react";
 import { PATH, type PathStage } from "@/lib/content";
-import { isTouch, prefersReducedMotion } from "@/lib/motion";
+import { delay, isTouch } from "@/lib/motion";
+import InView from "../InView/InView";
 import PathPic from "./PathPic";
 import styles from "./Path.module.css";
 
@@ -12,37 +13,23 @@ import styles from "./Path.module.css";
  * Tablet: a swipe row. Phone: a vertical timeline where a tap opens a stage. Touch screens get the photos in colour.
  */
 export default function Path() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const sec = ref.current!;
-    if (prefersReducedMotion()) return; // no line drawing, no staggered entrance
-    // hide the stages only once JS can show them again, and only if the section is still below the fold
-    if (sec.getBoundingClientRect().top < window.innerHeight * 0.75) return;
-    sec.classList.add(styles.armed);
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        sec.classList.add(styles.shown);
-        io.disconnect();
-      },
-      { threshold: 0.25 },
-    );
-    io.observe(sec);
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <section id="path" ref={ref} className={styles.path} aria-labelledby="path-t">
+    <section id="path" className={styles.path} aria-labelledby="path-t">
+      <InView at={0.8} />
       <div className="wrap">
-        <p className={`mono ${styles.label}`}>The path</p>
+        <p className={`mono inUp ${styles.label}`}>The path</p>
         <div className={styles.head}>
           <h2 id="path-t">
-            How I got
-            <br />
-            here.
+            <span className="inLine" style={delay("0.1s")}>
+              <span>How I got</span>
+            </span>{" "}
+            <span className="inLine" style={delay("0.28s")}>
+              <span>here.</span>
+            </span>
           </h2>
-          <p className={styles.intro}>From ink and paper to AI products. Every stop added something I still use.</p>
+          <p className={`inUp ${styles.intro}`} style={delay("0.5s")}>
+            From ink and paper to AI products. Every stop added something I still use.
+          </p>
         </div>
 
         <div className={styles.rowWrap}>
@@ -56,12 +43,19 @@ export default function Path() {
           </ol>
         </div>
 
-        <p className={`mono ${styles.hint} ${styles.hintHover}`}>Hover a stage for colour and details</p>
         <p className={`mono ${styles.hint} ${styles.hintSwipe}`}>Swipe →</p>
         <p className={`mono ${styles.hint} ${styles.hintTap}`}>Tap a stage for details</p>
       </div>
     </section>
   );
+}
+
+// smooth scroll to the contact section (a plain jump with reduced motion); never toggles the stage
+function goContact(e: MouseEvent<HTMLAnchorElement>) {
+  e.preventDefault();
+  e.stopPropagation();
+  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("contact")?.scrollIntoView({ behavior: smooth ? "smooth" : "auto" });
 }
 
 function Stage({ stage: s, i }: { stage: PathStage; i: number }) {
@@ -85,18 +79,30 @@ function Stage({ stage: s, i }: { stage: PathStage; i: number }) {
       onBlur={() => setFocus(false)}
       onClick={toggle}
       onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return; // let Enter on the "Now" link follow it
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           setOpen((o) => !o);
         }
       }}
     >
-      <div className={styles.pic}>
-        <PathPic image={s.image} active={hover || focus || open} />
-        <span className={styles.year} aria-hidden="true">
-          {s.big}
-        </span>
-      </div>
+      {s.now ? (
+        // the last stop has no photo: a card that takes you to the contact section
+        <a href="#contact" className={`${styles.pic} ${styles.nowCard}`} onClick={goContact}>
+          <span className={`${styles.year} ${styles.nowBig}`}>NOW</span>
+          <span className={`mono ${styles.nowTag}`}>Frontend &amp; AI Engineer · Open to work</span>
+          <span className={`mono ${styles.nowCta}`}>
+            Let&apos;s talk <span className={styles.arrow}>→</span>
+          </span>
+        </a>
+      ) : (
+        <div className={styles.pic}>
+          <PathPic image={s.image} active={hover || focus || open} />
+          <span className={styles.year} aria-hidden="true">
+            {s.big}
+          </span>
+        </div>
+      )}
       <div className={styles.txt}>
         <p className={`mono ${styles.range}`}>{s.years}</p>
         <h3 className={styles.title}>{s.title}</h3>

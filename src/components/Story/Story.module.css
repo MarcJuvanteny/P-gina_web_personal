@@ -54,34 +54,38 @@
   border-radius: 28px 28px 0 0;
   display: flex;
   align-items: center;
-  padding: 100px 0;
+  padding: clamp(72px, 11svh, 120px) 0;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 56px;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(40px, 6vw, 96px);
   align-items: center;
 }
 
 .about h2 {
-  font-size: clamp(44px, 6.2vw, 92px);
-  line-height: 0.9;
+  /* sized by width and by height, so the block always fits one screen with room around it */
+  font-size: clamp(40px, min(4.6vw, 8.5svh), 76px);
+  line-height: 0.92;
 }
 
 .body {
-  margin-top: 22px;
-  font-size: clamp(17px, 1.5vw, 20px);
-  max-width: 560px;
+  margin-top: clamp(22px, 4svh, 36px);
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.65;
+  max-width: 520px;
 }
 
 .body p + p {
-  margin-top: 14px;
+  margin-top: 0.9em;
 }
 
 .photo {
   position: relative;
   width: 100%;
+  max-width: calc(64svh * 0.8); /* never taller than 64% of the screen */
+  justify-self: center;
   aspect-ratio: 4 / 5;
   border-radius: 20px;
   overflow: hidden;
@@ -107,5 +111,6 @@
   }
   .photo {
     max-width: 280px;
+    justify-self: start;
   }
 }

@@ -148,3 +148,41 @@ html.intro-seen .fade {
     display: initial;
   }
 }
+
+/* ---------- scroll entrances (see components/InView) ----------
+   .inLine  : a line of a heading that rises out of a mask. Markup: <span class="inLine"><span>text</span></span>
+   .inUp    : fades in while sliding up.
+   Both wait for [data-armed][data-shown] on an ancestor; --d staggers them. Individual `translate` keeps element transforms intact. */
+.inLine {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em; /* room for descenders inside the mask */
+  margin-bottom: -0.06em;
+}
+
+.inLine > * {
+  display: block;
+  transition: translate 1.4s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s);
+}
+
+.inUp {
+  transition:
+    opacity 1.1s ease var(--d, 0s),
+    translate 1.4s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s);
+}
+
+[data-armed]:not([data-shown]) .inLine > * {
+  translate: 0 105%;
+}
+
+[data-armed]:not([data-shown]) .inUp {
+  opacity: 0;
+  translate: 0 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inLine > *,
+  .inUp {
+    transition: none;
+  }
+}

@@ -2,6 +2,8 @@
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { CONTACT, mailto } from "@/lib/content";
+import { delay } from "@/lib/motion";
+import InView from "../InView/InView";
 import styles from "./Contact.module.css";
 
 /** How long a Copy button says "Copied" before going back. */
@@ -35,15 +37,21 @@ export default function Contact() {
 
   return (
     <section id="contact" className={styles.contact} aria-labelledby="ct">
+      <InView at={0.7} />
       <div className={`wrap ${styles.inner}`}>
-        <p className="mono" style={{ color: "var(--g)" }}>
+        <p className="mono inUp" style={{ color: "var(--g)" }}>
           Contact · Open to Frontend &amp; AI Engineer roles
         </p>
         <h2 id="ct">
-          Every portfolio has an AI chat now. <em>This one has Marc.</em>
+          <span className="inLine" style={delay("0.15s")}>
+            <span>Every portfolio has an AI chat now.</span>
+          </span>{" "}
+          <span className="inLine" style={delay("0.45s")}>
+            <em>This one has Marc.</em>
+          </span>
         </h2>
 
-        <p className={styles.ask} id="ask">
+        <p className={`inUp ${styles.ask}`} id="ask" style={delay("0.85s")}>
           Want to work with me?
         </p>
         {/* fixed height = the biggest "Yes", so nothing below jumps while it grows */}
@@ -51,7 +59,7 @@ export default function Contact() {
           <button
             type="button"
             className={`mono ${styles.yes}`}
-            style={{ "--s": yesScale } as CSSProperties}
+            style={{ "--s": yesScale, "--d": "1.15s" } as CSSProperties}
             aria-haspopup="dialog"
             onClick={open}
           >
@@ -60,7 +68,7 @@ export default function Contact() {
           <button
             type="button"
             className={`mono ${styles.no}`}
-            style={{ "--s": noScale } as CSSProperties}
+            style={{ "--s": noScale, "--d": "1.35s" } as CSSProperties}
             aria-disabled={last}
             onClick={no}
           >
@@ -69,7 +77,7 @@ export default function Contact() {
         </div>
 
         {/* always visible, for recruiters in a hurry */}
-        <p className={`mono ${styles.quick}`}>
+        <p className={`mono inUp ${styles.quick}`} style={delay("1.6s")}>
           <a href={mailto()}>{CONTACT.email}</a>
           <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
           <a href={CONTACT.linkedin} target="_blank" rel="noopener">

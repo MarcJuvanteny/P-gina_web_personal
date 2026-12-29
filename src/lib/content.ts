@@ -333,6 +333,7 @@ export const PATH: readonly PathStage[] = [
     title: "AI Engineering",
     place: "4Geeks Academy",
     desc: "From designing products to building AI into them.",
+    image: "/img/path/path-4geeks.jpg", // a screenshot of this portfolio's own code
   },
   {
     big: "Now",
@@ -340,7 +341,6 @@ export const PATH: readonly PathStage[] = [
     title: "Frontend & AI Engineer",
     place: "Open to work",
     desc: "Design. Build. Tell.",
-    image: "/img/path/path-now.jpg",
-    now: true,
+    now: true, // no photo: a green-outlined card that links to the contact section
   },
 ];
